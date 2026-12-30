@@ -51,9 +51,11 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.92); b
 .phone-showcase { padding: 20px 5% 80px; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
 .phone-wrap { flex-shrink: 0; }
 .phone-label { text-align: center; font-size: 0.78rem; color: var(--grey); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
-.phone { width: 260px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px rgba(34,197,94,0.1), 0 20px 60px rgba(0,0,0,0.6); }
+.phone { width: 292px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px rgba(34,197,94,0.1), 0 20px 60px rgba(0,0,0,0.6); }
 .phone-notch { width: 80px; height: 22px; background: #0a0f14; border-radius: 0 0 14px 14px; margin: 0 auto 10px; border: 2px solid #2a3040; border-top: none; }
-.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 480px; }
+.phone-screen img { display: block; width: 100%; height: auto; }
+.shot-note { text-align: center; font-size: 0.8rem; color: var(--grey); margin: -3.4rem 5% 3.5rem; }
+.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 0; }
 .phone-w { width: 280px; }
 .s-nav { background: #0d1117; border-bottom: 1px solid #21262d; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
 .s-nav-title { font-size: 0.72rem; font-weight: 700; color: #f0f6fc; }
@@ -138,118 +140,20 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
 </section>
 
 <div class="phone-showcase">
-
-  <!-- Today's Jobs -->
-  <div class="phone-wrap">
-    <div class="phone-label">Today's Schedule</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">🔧 Contractor Jobs</div><div class="s-dot"></div></div>
-        <div style="padding:8px 12px 4px;display:flex;justify-content:space-between;">
-          <div style="font-size:0.65rem;font-weight:700;color:#f0f6fc;">Today — Sat Aug 29</div>
-          <div style="font-size:0.55rem;color:var(--green);">3 jobs</div>
-        </div>
-        <div class="job urgent">
-          <div class="jtime">08:00 AM</div>
-          <div class="jname">Johnson Residence — Window Wash</div>
-          <div class="jaddr">📍 1234 Oak St, New Smyrna Beach</div>
-          <div class="tags"><span class="tag t-or">Due Now</span><span class="tag t-bl">Window Wash</span></div>
-          <div class="btns">
-            <button class="xbtn bg">⏱ Clock In</button>
-            <button class="xbtn bb">📍 Navigate</button>
-          </div>
-        </div>
-        <div class="job">
-          <div class="jtime">10:30 AM</div>
-          <div class="jname">Crabby's — Pressure Wash</div>
-          <div class="jaddr">📍 456 Beachside Dr, Edgewater</div>
-          <div class="tags"><span class="tag t-gr">Upcoming</span><span class="tag t-bl">Pressure Wash</span></div>
-        </div>
-        <div class="job done">
-          <div class="jtime">07:00 AM ✓</div>
-          <div class="jname">Martinez — Solar Panel Clean</div>
-          <div class="jaddr">📍 789 Riverside Ave</div>
-          <div class="tags"><span class="tag t-gn">Completed</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Job Detail + Invoice -->
-  <div class="phone-wrap">
-    <div class="phone-label">Job Detail &amp; Invoice</div>
-    <div class="phone phone-w">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">Johnson Residence</div><div style="font-size:0.5rem;color:var(--orange);">● In Progress</div></div>
-        <div style="padding:8px 12px 6px;">
-          <div style="font-size:0.55rem;color:var(--grey);">08:00 AM → 09:42 AM · 1h 42m · Quote: $280</div>
-        </div>
-        <div class="s-section">Actions</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 8px;">
-          <button class="xbtn bg" style="padding:6px 0;font-size:0.55rem;">⏹ Clock Out</button>
-          <button class="xbtn bb" style="padding:6px 0;font-size:0.55rem;border:1px solid rgba(77,166,255,0.4);">📷 Add Photo</button>
-          <button class="xbtn bb" style="padding:6px 0;font-size:0.55rem;border:1px solid rgba(77,166,255,0.4);">📍 Navigate</button>
-          <button class="xbtn" style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#a855f7;padding:6px 0;font-size:0.55rem;">📋 Notes</button>
-        </div>
-        <div class="s-section">Create Invoice</div>
-        <div style="background:rgba(34,197,94,0.06);border-top:1px solid rgba(34,197,94,0.15);border-bottom:1px solid rgba(34,197,94,0.15);padding:6px 0;">
-          <div style="display:flex;justify-content:space-between;padding:3px 12px;"><span style="font-size:0.55rem;color:var(--grey);">Service</span><span style="font-size:0.6rem;font-weight:600;color:#f0f6fc;font-family:var(--mono);">Window Wash</span></div>
-          <div style="display:flex;justify-content:space-between;padding:3px 12px;"><span style="font-size:0.55rem;color:var(--grey);">Quote</span><span style="font-size:0.6rem;font-weight:600;color:#f0f6fc;font-family:var(--mono);">$280.00</span></div>
-          <div style="display:flex;justify-content:space-between;padding:3px 12px;"><span style="font-size:0.55rem;color:var(--grey);">Tax (7%)</span><span style="font-size:0.6rem;font-weight:600;color:#f0f6fc;font-family:var(--mono);">$19.60</span></div>
-          <div style="display:flex;justify-content:space-between;padding:6px 12px;background:rgba(34,197,94,0.08);margin:4px 0;border-top:1px solid rgba(34,197,94,0.2);border-bottom:1px solid rgba(34,197,94,0.2);">
-            <span style="font-size:0.6rem;font-weight:700;color:#22c55e;">Total Due</span>
-            <span style="font-size:0.85rem;font-weight:800;color:#22c55e;font-family:var(--mono);">$299.60</span>
-          </div>
-          <div style="display:flex;gap:5px;padding:5px 10px;">
-            <button class="xbtn bg" style="flex:1;padding:5px 0;font-size:0.52rem;">🧾 Create Invoice</button>
-          </div>
-          <div style="display:flex;gap:5px;padding:2px 10px 6px;">
-            <button class="xbtn bb" style="flex:1;padding:4px 0;font-size:0.5rem;border:1px solid rgba(77,166,255,0.4);">📧 Email</button>
-            <button class="xbtn bb" style="flex:1;padding:4px 0;font-size:0.5rem;border:1px solid rgba(77,166,255,0.4);">💬 Text</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Photos & Time Log -->
-  <div class="phone-wrap">
-    <div class="phone-label">Photos &amp; Time Log</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">📷 Job Photos</div><div class="s-dot"></div></div>
-        <div style="padding:8px 10px;">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-            <div style="background:#161b22;border:1px solid #21262d;border-radius:8px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-              <div style="font-size:1.2rem;">🏠</div>
-              <div style="font-size:0.45rem;color:var(--grey);margin-top:3px;">Before · 08:03 AM</div>
-            </div>
-            <div style="background:#161b22;border:1px solid #21262d;border-radius:8px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-              <div style="font-size:1.2rem;">✨</div>
-              <div style="font-size:0.45rem;color:var(--grey);margin-top:3px;">After · 09:38 AM</div>
-            </div>
-          </div>
-          <button class="xbtn bb" style="width:100%;padding:6px 0;font-size:0.55rem;border-radius:7px;margin-bottom:8px;border:1px solid rgba(77,166,255,0.4);">📷 Add Another Photo</button>
-        </div>
-        <div class="s-section">Time Log</div>
-        <div style="padding:0 10px;">
-          <div style="background:#161b22;border:1px solid #21262d;border-radius:8px;padding:8px 10px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
-            <div><div style="font-size:0.58rem;font-weight:700;color:#f0f6fc;">Johnson Residence</div><div style="font-size:0.5rem;color:var(--grey);">08:00 → 09:42 AM</div></div>
-            <div style="text-align:right;"><div style="font-size:0.7rem;font-weight:800;color:var(--blue-bright);font-family:var(--mono);">1h 42m</div><div style="font-size:0.45rem;color:var(--green);">● Active</div></div>
-          </div>
-          <div style="background:#161b22;border:1px solid #21262d;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;">
-            <div><div style="font-size:0.58rem;font-weight:700;color:#f0f6fc;">Martinez Solar</div><div style="font-size:0.5rem;color:var(--grey);">07:00 → 07:55 AM</div></div>
-            <div style="text-align:right;"><div style="font-size:0.7rem;font-weight:800;color:var(--grey);font-family:var(--mono);">55m</div><div style="font-size:0.45rem;color:var(--grey);">Complete</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+<div class="phone-wrap">
+<div class="phone-label">Today&rsquo;s Jobs</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/jobs-today.webp" width="600" height="1233" alt="Contractor Jobs app: Today&rsquo;s jobs with times, towns and crew" decoding="async"></div></div>
 </div>
+<div class="phone-wrap">
+<div class="phone-label">Everything About the Job</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/jobs-detail.webp" width="600" height="1233" alt="Contractor Jobs app: One job: customer, time, address, crew, quote and amount due" decoding="async"></div></div>
+</div>
+<div class="phone-wrap">
+<div class="phone-label">The Next Two Weeks</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/jobs-calendar.webp" width="600" height="1233" alt="Contractor Jobs app: Calendar with today&rsquo;s four jobs in order" decoding="async"></div></div>
+</div>
+</div>
+<p class="shot-note">Real app screens with sample data.</p>
 
 <!-- FEATURES -->
 <section class="features-section">
@@ -259,7 +163,7 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
     <p class="section-sub">Everything a field crew member needs, optimised for a phone screen in any weather.</p>
     <div class="feat-grid">
       <div class="feat-card"><div class="feat-icon">📋</div><div class="feat-title">Today's Schedule</div><div class="feat-desc">See today's jobs sorted by time, with address, job type, quote amount, and status. Tap any job to open the detail view.</div></div>
-      <div class="feat-card"><div class="feat-icon">⏱</div><div class="feat-title">Clock In / Clock Out</div><div class="feat-desc">One tap to start and stop the timer on a job. Time is logged automatically to the Jobs_Schedule spreadsheet — no manual entry.</div></div>
+      <div class="feat-card"><div class="feat-icon">⏱</div><div class="feat-title">Clock In / Clock Out</div><div class="feat-desc">One tap to start and stop the timer on a job. Time is logged automatically to the job — no manual entry.</div></div>
       <div class="feat-card"><div class="feat-icon">📷</div><div class="feat-title">Job Photo Upload</div><div class="feat-desc">Capture before and after photos from the job detail view. Photos are uploaded to your knowledge base and indexed automatically.</div></div>
       <div class="feat-card"><div class="feat-icon">🧾</div><div class="feat-title">Create Invoice</div><div class="feat-desc">Pre-filled invoice form with live tax calculation. Submit to create the record, then email or text it to the customer in one tap.</div></div>
       <div class="feat-card"><div class="feat-icon">📍</div><div class="feat-title">Navigate to Job</div><div class="feat-desc">One tap opens the job address in Google Maps or Apple Maps — no copying and pasting.</div></div>
@@ -280,7 +184,7 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
       <div class="ws"><div class="wn">2</div><h4>Navigate</h4><p>Tap Navigate to open the address in Maps and drive to the job.</p></div>
       <div class="ws"><div class="wn">3</div><h4>Clock In</h4><p>Tap Clock In when you arrive. The timer starts — no paperwork.</p></div>
       <div class="ws"><div class="wn">4</div><h4>Snap Photos</h4><p>Add before and after photos from your phone. Uploaded and indexed automatically.</p></div>
-      <div class="ws"><div class="wn">5</div><h4>Clock Out</h4><p>Tap Clock Out. Time is saved to the spreadsheet automatically.</p></div>
+      <div class="ws"><div class="wn">5</div><h4>Clock Out</h4><p>Tap Clock Out. Time is saved to the job automatically.</p></div>
       <div class="ws"><div class="wn">6</div><h4>Invoice &amp; Send</h4><p>Create the invoice and email or text it to the customer — all from the job screen.</p></div>
     </div>
   </div>
@@ -301,6 +205,9 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
   <span class="footer-brand">AI-Prowler</span>
   <ul class="footer-links">
     <li><a href="index.html">Home</a></li>
+    <li><a href="lexi-app.html">Lexi App</a></li>
+    <li><a href="estimator-app.html">Estimator App</a></li>
+    <li><a href="crm-app.html">CRM App</a></li>
     <li><a href="remote-pwa.html">Remote Control App</a></li>
     <li><a href="hr-admin-pwa.html">HR Admin App</a></li>
     <li><a href="hr-portal-pwa.html">HR Employee Portal</a></li>

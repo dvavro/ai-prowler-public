@@ -42,9 +42,11 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.92); b
 .phone-showcase { padding: 20px 5% 80px; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
 .phone-wrap { flex-shrink: 0; }
 .phone-label { text-align: center; font-size: 0.78rem; color: var(--grey); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
-.phone { width: 260px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px var(--acc-dim), 0 20px 60px rgba(0,0,0,0.6); }
+.phone { width: 292px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px var(--acc-dim), 0 20px 60px rgba(0,0,0,0.6); }
 .phone-notch { width: 80px; height: 22px; background: #0a0f14; border-radius: 0 0 14px 14px; margin: 0 auto 10px; border: 2px solid #2a3040; border-top: none; }
-.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 480px; }
+.phone-screen img { display: block; width: 100%; height: auto; }
+.shot-note { text-align: center; font-size: 0.8rem; color: var(--grey); margin: -3.4rem 5% 3.5rem; }
+.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 0; }
 .s-nav { border-bottom: 1px solid #21262d; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
 .s-nav-title { font-size: 0.72rem; font-weight: 700; color: #f0f6fc; }
 .s-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 6px var(--acc); }
@@ -134,80 +136,20 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
 </section>
 
 <div class="phone-showcase">
-
-  <!-- Home feed -->
-  <div class="phone-wrap">
-    <div class="phone-label">Home &amp; Time Clock</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">🪪 HR Portal</div><div class="s-dot"></div></div>
-        <div style="padding:10px 12px 6px;">
-          <div style="font-size:0.7rem;font-weight:800;color:#f0f6fc;">Good morning, Jordan</div>
-          <div style="font-size:0.5rem;color:var(--grey);">Field Technician · Main St site</div>
-        </div>
-        <div style="margin:4px 10px 8px;background:var(--acc-dim);border:1px solid var(--acc-border);border-radius:10px;padding:10px;text-align:center;">
-          <div style="font-size:0.5rem;color:var(--grey);text-transform:uppercase;letter-spacing:0.08em;">On the clock</div>
-          <div style="font-size:1.3rem;font-weight:800;font-family:var(--mono);color:var(--acc);">04:31:12</div>
-          <div style="font-size:0.48rem;color:var(--grey);margin-bottom:6px;">Clocked in 7:02 AM</div>
-          <button class="xbtn b-acc">⏹ Clock Out</button>
-        </div>
-        <div class="s-section">Today</div>
-        <div class="row"><div><div class="r-name">Shift 7:00 AM – 3:30 PM</div><div class="r-sub">Main St site</div></div><span class="tag t-gn">On shift</span></div>
-        <div class="row"><div><div class="r-name">Safety refresher due</div><div class="r-sub">Trainings · 20 min</div></div><span class="tag t-or">Due Fri</span></div>
-        <div class="row"><div><div class="r-name">New message from HR</div><div class="r-sub">Holiday schedule posted</div></div><span class="tag t-acc">New</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PTO -->
-  <div class="phone-wrap">
-    <div class="phone-label">PTO &amp; Time Off</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">🏖 PTO &amp; Time Off</div><div class="s-dot"></div></div>
-        <div class="tiles">
-          <div class="tile"><div class="tile-n">56h</div><div class="tile-l">PTO available</div></div>
-          <div class="tile"><div class="tile-n">24h</div><div class="tile-l">Sick available</div></div>
-        </div>
-        <div class="s-section">Request time off</div>
-        <div style="margin:0 10px 8px;background:#161b22;border:1px solid #21262d;border-radius:8px;padding:8px 10px;">
-          <div style="display:flex;justify-content:space-between;font-size:0.55rem;padding:2px 0;"><span style="color:var(--grey);">From</span><span style="color:#f0f6fc;font-family:var(--mono);">Oct 20</span></div>
-          <div style="display:flex;justify-content:space-between;font-size:0.55rem;padding:2px 0;"><span style="color:var(--grey);">To</span><span style="color:#f0f6fc;font-family:var(--mono);">Oct 22</span></div>
-          <div style="display:flex;justify-content:space-between;font-size:0.55rem;padding:2px 0 6px;"><span style="color:var(--grey);">Type</span><span style="color:#f0f6fc;">PTO · 24h</span></div>
-          <button class="xbtn b-acc">Submit Request</button>
-        </div>
-        <div class="s-section">My requests</div>
-        <div class="row"><div><div class="r-name">Oct 20 – 22</div><div class="r-sub">PTO · 24h</div></div><span class="tag t-or">Pending</span></div>
-        <div class="row"><div><div class="r-name">Sep 2</div><div class="r-sub">Sick · 8h</div></div><span class="tag t-gn">Approved</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Docs & training -->
-  <div class="phone-wrap">
-    <div class="phone-label">Docs, Training &amp; Help</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">📚 Trainings</div><div class="s-dot"></div></div>
-        <div class="row"><div><div class="r-name">New Hire Orientation</div><div class="bar" style="width:110px;"><i style="width:100%"></i></div></div><span class="tag t-gn">Done</span></div>
-        <div class="row"><div><div class="r-name">Workplace Safety</div><div class="bar" style="width:110px;"><i style="width:60%"></i></div></div><span class="tag t-acc">60%</span></div>
-        <div class="row"><div><div class="r-name">Harassment Prevention</div><div class="bar" style="width:110px;"><i style="width:0%"></i></div></div><span class="tag t-gr">Start</span></div>
-        <div class="s-section">Handbook &amp; documents</div>
-        <div class="row"><div class="r-name">📄 Employee Handbook</div><span class="tag t-gr">PDF</span></div>
-        <div class="row"><div class="r-name">📄 Time-Off Policy</div><span class="tag t-gr">View</span></div>
-        <div class="s-section">Ask AI-Prowler</div>
-        <div style="margin:0 10px 10px;background:#161b22;border:1px solid var(--acc-border);border-radius:8px;padding:8px 10px;">
-          <div style="font-size:0.52rem;color:var(--grey-light);margin-bottom:4px;"><b style="color:#f0f6fc;">You:</b> How many PTO hours do I earn per month?</div>
-          <div style="font-size:0.52rem;color:var(--grey-light);"><b style="color:var(--acc);">AI:</b> Under the handbook&rsquo;s time-off policy, full-time staff earn&hellip;</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+<div class="phone-wrap">
+<div class="phone-label">Home</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/portal-home.webp" width="600" height="1233" alt="HR Employee Portal app: Time clock, time off, payroll, schedule, documents, directory, messages and incident reports" decoding="async"></div></div>
 </div>
+<div class="phone-wrap">
+<div class="phone-label">PTO &amp; Time Off</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/portal-time-off.webp" width="600" height="1233" alt="HR Employee Portal app: Days left, a time-off request form and a pending request" decoding="async"></div></div>
+</div>
+<div class="phone-wrap">
+<div class="phone-label">Help &amp; Support</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/portal-help.webp" width="600" height="1233" alt="HR Employee Portal app: Contact HR, IT support, feedback, report a concern, and ask AI-Prowler" decoding="async"></div></div>
+</div>
+</div>
+<p class="shot-note">Real app screens with sample data.</p>
 
 <section class="features-section">
   <div class="features-inner">
@@ -251,7 +193,7 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
     <h2>Give every employee answers on their phone.</h2>
     <p>The HR Employee Portal is included with AI-Prowler Business and runs on your own AI-Prowler server, alongside the HR Admin App. Your employee data stays on your server.</p>
     <div class="hero-actions">
-      <a href="index.html#pricing" class="btn-primary">Get AI-Prowler Business — $20/seat &rarr;</a>
+      <a href="index.html#pricing" class="btn-primary">Get AI-Prowler Business — $10/seat &rarr;</a>
       <a href="hr-admin-pwa.html" class="btn-outline">See HR Admin App →</a>
     </div>
   </div>
@@ -261,6 +203,9 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
   <span class="footer-brand">AI-Prowler</span>
   <ul class="footer-links">
     <li><a href="index.html">Home</a></li>
+    <li><a href="lexi-app.html">Lexi App</a></li>
+    <li><a href="estimator-app.html">Estimator App</a></li>
+    <li><a href="crm-app.html">CRM App</a></li>
     <li><a href="remote-pwa.html">Remote Control App</a></li>
     <li><a href="jobs-pwa.html">Contractor Jobs App</a></li>
     <li><a href="hr-admin-pwa.html">HR Admin App</a></li>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CRM App — Customers, Leads &amp; Public Bids | AI-Prowler</title>
+<meta name="description" content="The AI-Prowler CRM App: every customer, lead, deal and follow-up in one place, a Request-a-bid page for your website, and a Bid Scout that finds public bids for your trades.">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--navy: #0D1117;
+--navy-card: #161B22;
+--navy-border: #21262D;
+--blue: #2E75B6;
+--blue-bright: #4DA6FF;
+--green: #22C55E;
+--green-dim: rgba(34,197,94,0.12);
+--green-border: rgba(34,197,94,0.3);
+--amber: #818CF8;
+--amber-dim: rgba(129,140,248,0.12);
+--amber-border: rgba(129,140,248,0.35);
+--orange: #F97316;
+--orange-dim: rgba(249,115,22,0.12);
+--purple: #C084FC;
+--white: #F0F6FC;
+--grey: #8B949E;
+--grey-light: #C9D1D9;
+--mono: 'Courier New', Courier, monospace;
+--sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--white); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--navy-border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.nav-logo { font-family: var(--mono); font-size: 1.1rem; font-weight: bold; color: var(--blue-bright); letter-spacing: 0.05em; text-decoration: none; }
+.nav-back { color: var(--grey-light); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.nav-back:hover { color: var(--white); }
+.nav-cta { background: var(--amber); color: var(--navy); padding: 0.4rem 1rem; border-radius: 6px; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+.nav-cta:hover { background: #A5B4FC; }
+.hero { padding: 80px 5% 60px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -150px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(129,140,248,0.1) 0%, transparent 70%); pointer-events: none; }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); border: 1px solid var(--amber-border); padding: 0.3rem 0.9rem; border-radius: 20px; margin-bottom: 1.6rem; }
+.hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; max-width: 760px; margin: 0 auto 1.2rem; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.hero-sub { font-size: 1.1rem; color: var(--grey-light); max-width: 560px; margin: 0 auto 2rem; line-height: 1.7; }
+.hero-note { font-size: 0.82rem; color: var(--grey); margin-top: 0.7rem; }
+.btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--amber); color: var(--navy); padding: 0.8rem 1.8rem; border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+.btn-primary:hover { background: #A5B4FC; transform: translateY(-1px); }
+.btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--navy-border); color: var(--grey-light); padding: 0.8rem 1.8rem; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.btn-outline:hover { border-color: var(--amber); color: var(--white); }
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.phone-showcase { padding: 20px 5% 80px; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
+.phone-wrap { flex-shrink: 0; }
+.phone-label { text-align: center; font-size: 0.78rem; color: var(--grey); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
+.phone { width: 292px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px rgba(129,140,248,0.1), 0 20px 60px rgba(0,0,0,0.6); }
+.phone-notch { width: 80px; height: 22px; background: #0a0f14; border-radius: 0 0 14px 14px; margin: 0 auto 10px; border: 2px solid #2a3040; border-top: none; }
+.phone-screen img { display: block; width: 100%; height: auto; }
+.shot-note { text-align: center; font-size: 0.8rem; color: var(--grey); margin: -3.4rem 5% 3.5rem; }
+.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 0; }
+.phone-w { width: 280px; }
+.s-nav { background: #0d1117; border-bottom: 1px solid #21262d; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
+.s-nav-title { font-size: 0.72rem; font-weight: 700; color: #f0f6fc; }
+.s-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+.s-tabs { display: flex; gap: 4px; padding: 8px 10px; flex-wrap: wrap; }
+.s-tab { font-size: 0.5rem; padding: 3px 7px; border-radius: 10px; border: 1px solid #21262d; color: var(--grey-light); }
+.s-tab.on { background: #818CF8; color: #0d1117; border-color: #818CF8; font-weight: 700; }
+.s-section { padding: 8px 12px 4px; font-size: 0.55rem; font-weight: 700; color: var(--grey); text-transform: uppercase; letter-spacing: 0.1em; }
+.tk { margin: 0 10px 7px; background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 9px 10px; }
+.tk.late { border-color: rgba(249,115,22,0.4); background: rgba(249,115,22,0.04); }
+.tk.ok { border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.04); }
+.tid { font-size: 0.55rem; font-family: var(--mono); color: var(--blue-bright); margin-bottom: 2px; }
+.tname { font-size: 0.62rem; font-weight: 700; color: #f0f6fc; margin-bottom: 2px; }
+.tsub { font-size: 0.52rem; color: var(--grey); margin-bottom: 4px; line-height: 1.4; }
+.tags { display: flex; gap: 4px; margin-bottom: 4px; flex-wrap: wrap; }
+.tag { font-size: 0.48rem; padding: 2px 5px; border-radius: 4px; font-weight: 600; }
+.t-or { background: var(--orange-dim); border: 1px solid rgba(249,115,22,0.4); color: var(--orange); }
+.t-gn { background: var(--green-dim); border: 1px solid var(--green-border); color: var(--green); }
+.t-bl { background: rgba(77,166,255,0.1); border: 1px solid rgba(77,166,255,0.3); color: var(--blue-bright); }
+.t-am { background: var(--amber-dim); border: 1px solid var(--amber-border); color: var(--amber); }
+.t-pu { background: rgba(192,132,252,0.1); border: 1px solid rgba(192,132,252,0.35); color: var(--purple); }
+.t-gr { background: #21262d; color: var(--grey); }
+.btns { display: flex; gap: 5px; flex-wrap: wrap; }
+.xbtn { font-size: 0.5rem; padding: 3px 7px; border-radius: 5px; border: none; cursor: pointer; font-weight: 600; }
+.bg { background: #22c55e; color: #0d1117; }
+.bb { background: rgba(77,166,255,0.15); border: 1px solid rgba(77,166,255,0.4); color: #4da6ff; }
+.br { background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.4); color: #f87171; }
+.ba { background: var(--amber); color: #0d1117; }
+.quote { border-left: 2px solid #30363d; padding-left: 6px; font-size: 0.52rem; color: #c9d1d9; line-height: 1.45; margin: 4px 0; }
+.features-section { padding: 60px 5% 80px; }
+.features-inner { max-width: 1000px; margin: 0 auto; }
+.section-label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.8rem; }
+.section-title { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.section-sub { font-size: 1.05rem; color: var(--grey-light); max-width: 600px; line-height: 1.7; margin-bottom: 3rem; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.feat-card { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: 12px; padding: 1.4rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.feat-card:hover { border-color: var(--amber); box-shadow: 0 0 20px var(--amber-dim); }
+.feat-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+.feat-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.feat-desc { font-size: 0.88rem; color: var(--grey-light); line-height: 1.6; }
+.workflow-section { background: var(--navy-card); border-top: 1px solid var(--navy-border); border-bottom: 1px solid var(--navy-border); padding: 60px 5%; }
+.workflow-inner { max-width: 900px; margin: 0 auto; }
+.workflow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.ws { text-align: center; padding: 1.4rem 1rem; background: var(--navy); border: 1px solid var(--navy-border); border-radius: 12px; }
+.wn { width: 36px; height: 36px; border-radius: 50%; background: var(--amber-dim); border: 1px solid var(--amber-border); color: var(--amber); font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem; }
+.ws h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.3rem; }
+.ws p { font-size: 0.8rem; color: var(--grey-light); line-height: 1.5; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.mode { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: 12px; padding: 1.1rem; }
+.mode b { display: block; margin-bottom: 0.3rem; }
+.mode p { font-size: 0.85rem; color: var(--grey-light); line-height: 1.55; }
+.note { font-size: 0.85rem; color: var(--grey); line-height: 1.6; margin-top: 1.5rem; }
+.cta-section { padding: 80px 5%; text-align: center; }
+.cta-inner { max-width: 600px; margin: 0 auto; }
+.cta-inner h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 1rem; }
+.cta-inner p { color: var(--grey-light); margin-bottom: 2rem; line-height: 1.7; }
+footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-brand { font-family: var(--mono); font-size: 0.9rem; color: var(--blue-bright); }
+.footer-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+.footer-links a { color: var(--grey); font-size: 0.85rem; text-decoration: none; }
+.footer-links a:hover { color: var(--white); }
+@media (max-width: 640px) {
+  nav { padding: 0 4%; }
+  .hero { padding: 50px 4% 40px; }
+  .phone-showcase { gap: 1.2rem; }
+  .phone, .phone-w { width: 220px; }
+  .feat-grid, .workflow-steps, .modes { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+}
+.nav-logo { display: inline-flex; align-items: center; gap: 0.55rem; }
+.nav-logo img { width: 30px; height: 30px; border-radius: 7px; display: block; }
+@media (max-width: 640px) { nav .nav-back:not(.nav-support) { display: none; } nav .nav-back.nav-support { display: inline; } }
+.s-nav + .tk { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="icon-64.png" alt="">AI-Prowler</a>
+  <a href="index.html" class="nav-back">← Back to main site</a>
+  <a href="https://ap-david-vavro1-00303282.ai-prowler.com/support/new" target="_blank" rel="noopener" class="nav-back nav-support">Support</a>
+  <a href="index.html#pricing" class="nav-cta">Get Mobile Access</a>
+</nav>
+
+<section class="hero">
+  <span class="eyebrow">🤝 New in Version 10 — Customers, Sales and Marketing</span>
+  <h1>Find the work.<br><em>Keep the customer.</em></h1>
+  <p class="hero-sub">Every customer, lead, deal and follow-up in one place &mdash; plus a Bid Scout that looks for public bids in your trades and your area.</p>
+  <div class="hero-actions">
+    <a href="index.html#pricing" class="btn-primary">Get Mobile Access &rarr;</a>
+    <a href="index.html#mobile-apps" class="btn-outline">See all the apps →</a>
+  </div>
+  <p class="hero-note">Included with AI-Prowler &mdash; on your phone with a Personal or Business subscription. No app store needed.</p>
+</section>
+
+<div class="phone-showcase">
+<div class="phone-wrap">
+<div class="phone-label">Every Sale in One Place</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/crm-sales.webp" width="600" height="1233" alt="CRM app: Sales page: open deals, new leads and a to-do list with Call and Text buttons" decoding="async"></div></div>
+</div>
+<div class="phone-wrap">
+<div class="phone-label">Public Bids, Found for You</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/crm-bids.webp" width="600" height="1233" alt="CRM app: Three public bids with their due dates and days left" decoding="async"></div></div>
+</div>
+<div class="phone-wrap">
+<div class="phone-label">One Customer List</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/crm-customers.webp" width="600" height="1233" alt="CRM app: The customer list with search and Active, Lead and At risk filters" decoding="async"></div></div>
+</div>
+</div>
+<p class="shot-note">Real app screens with sample data.</p>
+
+<section class="features-section">
+  <div class="features-inner">
+    <p class="section-label">CRM App</p>
+    <h2 class="section-title">Nobody forgotten. Nothing slips.</h2>
+    <p class="section-sub">It shares one customer list with the Contractor Jobs app, and works on its own if you don&rsquo;t use Jobs.</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">📇</div><div class="feat-title">One Customer Timeline</div><div class="feat-desc">Every text, email, call, job, quote and invoice in order, with a health badge that warns you when a customer goes quiet.</div></div>
+      <div class="feat-card"><div class="feat-icon">🎯</div><div class="feat-title">Leads and Deals</div><div class="feat-desc">A sales pipeline with stages, values and next steps, and a timer so new leads get a fast reply.</div></div>
+      <div class="feat-card"><div class="feat-icon">🏛</div><div class="feat-title">Public Bids</div><div class="feat-desc">The Bid Scout searches city, county, school, state and federal bid sites for work that fits your trades and area.</div></div>
+      <div class="feat-card"><div class="feat-icon">✅</div><div class="feat-title">Can We Bid?</div><div class="feat-desc">It compares what each bid asks for with your licenses, insurance and bonds, and shows what you&rsquo;re missing.</div></div>
+      <div class="feat-card"><div class="feat-icon">🌐</div><div class="feat-title">Request-a-Bid Page</div><div class="feat-desc">Your own page where customers ask for a price. Link it from your website or an ad, and each request becomes a lead.</div></div>
+      <div class="feat-card"><div class="feat-icon">📊</div><div class="feat-title">Lead Sources</div><div class="feat-desc">See what Google, Nextdoor, Yelp, Thumbtack and the rest really cost you for each booked job.</div></div>
+      <div class="feat-card"><div class="feat-icon">📣</div><div class="feat-title">Marketing</div><div class="feat-desc">Group messages, seasonal reminders, referrals and review requests. People who opted out are never messaged.</div></div>
+      <div class="feat-card"><div class="feat-icon">🔗</div><div class="feat-title">Hands Work Over</div><div class="feat-desc">Go after a bid, and the CRM adds the deal and starts the bid package in the Estimator.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="workflow-section">
+  <div class="workflow-inner">
+    <p class="section-label">AI Agent</p>
+    <h2 class="section-title">The CRM agent works your leads.</h2>
+    <p class="section-sub">Set each step to Off, Suggest or Auto. Start in Practice mode to see what it would do before it does anything.</p>
+    <div class="workflow-steps">
+      <div class="ws"><div class="wn">1</div><h4>Speed to lead</h4><p>A friendly first reply to a new lead, while they&rsquo;re still looking.</p></div>
+      <div class="ws"><div class="wn">2</div><h4>Qualify</h4><p>Rates each lead Hot, Maybe or Not for us, and says why.</p></div>
+      <div class="ws"><div class="wn">3</div><h4>Follow up</h4><p>Checks in when a lead or a deal goes quiet.</p></div>
+      <div class="ws"><div class="wn">4</div><h4>Reviews</h4><p>Asks happy customers for a review after the job.</p></div>
+      <div class="ws"><div class="wn">5</div><h4>Lead sources</h4><p>Shows each week which sources bring booked jobs.</p></div>
+    </div>
+    <p class="note">The agent never buys leads, signs up anywhere, sends group messages, or changes prices. It texts only people who said texts are OK. The agent and the Bid Scout run on your own Claude, Grok or Muse API key and stop at the monthly budget you set. Check a bid&rsquo;s requirements yourself before you rely on them. On a Business server the CRM is for owners, managers and staff, not field crew.</p>
+  </div>
+</section>
+
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Your next customer is already looking.</h2>
+    <p>The CRM is part of AI-Prowler. Tick it on the Home tab, or tell Lexi &ldquo;turn on the CRM.&rdquo;</p>
+    <div class="hero-actions">
+      <a href="index.html#pricing" class="btn-primary">Get Mobile Access — $10/month &rarr;</a>
+      <a href="lexi-app.html" class="btn-outline">Meet Lexi →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">AI-Prowler</span>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="lexi-app.html">Lexi App</a></li>
+    <li><a href="estimator-app.html">Estimator App</a></li>
+    <li><a href="jobs-pwa.html">Contractor Jobs App</a></li>
+    <li><a href="service-desk.html">Service Desk App</a></li>
+    <li><a href="remote-pwa.html">Remote Control App</a></li>
+    <li><a href="hr-admin-pwa.html">HR Admin App</a></li>
+    <li><a href="hr-portal-pwa.html">HR Employee Portal</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="terms.html">Terms</a></li>
+    <li><a href="mailto:david.vavro1@gmail.com">Support</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>

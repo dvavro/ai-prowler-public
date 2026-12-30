@@ -54,9 +54,11 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.92); b
 .phone-showcase { padding: 20px 5% 80px; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
 .phone-wrap { flex-shrink: 0; }
 .phone-label { text-align: center; font-size: 0.78rem; color: var(--grey); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
-.phone { width: 260px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px rgba(34,211,238,0.1), 0 20px 60px rgba(0,0,0,0.6); }
+.phone { width: 292px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px rgba(34,211,238,0.1), 0 20px 60px rgba(0,0,0,0.6); }
 .phone-notch { width: 80px; height: 22px; background: #0a0f14; border-radius: 0 0 14px 14px; margin: 0 auto 10px; border: 2px solid #2a3040; border-top: none; }
-.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 480px; }
+.phone-screen img { display: block; width: 100%; height: auto; }
+.shot-note { text-align: center; font-size: 0.8rem; color: var(--grey); margin: -3.4rem 5% 3.5rem; }
+.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 0; }
 .phone-w { width: 280px; }
 .s-nav { background: #0d1117; border-bottom: 1px solid #21262d; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
 .s-nav-title { font-size: 0.72rem; font-weight: 700; color: #f0f6fc; }
@@ -155,99 +157,20 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
 </section>
 
 <div class="phone-showcase">
-
-  <!-- Tickets -->
-  <div class="phone-wrap">
-    <div class="phone-label">Your Tickets</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">🎫 AI-Prowler Service Desk</div><div class="s-dot"></div></div>
-        <div class="s-tabs">
-          <span class="s-tab on">My tickets</span><span class="s-tab">Open</span><span class="s-tab">Overdue</span><span class="s-tab">Board</span><span class="s-tab">To approve (1)</span>
-        </div>
-        <div class="tk late">
-          <div class="tid">T-0142 · 26h waiting</div>
-          <div class="tname">Gutter overflowing at the back door</div>
-          <div class="tsub">Rivera Family · via support page</div>
-          <div class="tags"><span class="tag t-or">Overdue</span><span class="tag t-bl">Repair</span></div>
-          <div class="btns"><button class="xbtn bb">↩ Reply</button><button class="xbtn bb">🧰 Make a job</button></div>
-        </div>
-        <div class="tk">
-          <div class="tid">T-0145 · 2h</div>
-          <div class="tname">Quote for 12 windows, two storey</div>
-          <div class="tsub">Harbor Café · email</div>
-          <div class="tags"><span class="tag t-am">New</span><span class="tag t-bl">Quote</span><span class="tag t-pu">🤖 reply drafted</span></div>
-        </div>
-        <div class="tk ok">
-          <div class="tid">T-0139 · fixed</div>
-          <div class="tname">Streaks on the patio doors</div>
-          <div class="tsub">Lee Residence · customer confirmed</div>
-          <div class="tags"><span class="tag t-gn">Fixed</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Agent suggestion -->
-  <div class="phone-wrap">
-    <div class="phone-label">AI Agent &amp; Approvals</div>
-    <div class="phone phone-w">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">🤖 Agent</div><div style="font-size:0.5rem;color:var(--green);">● Runs on its own</div></div>
-        <div style="padding:6px 12px;font-size:0.5rem;color:var(--grey);">claude_api · 0 waiting · 1 for your OK · $3.20 of $20 this month</div>
-        <div class="s-section">Waiting for your OK</div>
-        <div class="tk">
-          <div class="tid">T-0145 — first reply</div>
-          <div class="quote">Hi! Thanks for asking about your windows. For 12 two-storey windows we usually quote from your address and photos &mdash; could you send a couple? I can then offer you a visit this week.<br>— Sunny (virtual assistant)</div>
-          <div class="tsub">Why: new quote request, no price given yet · 90% sure</div>
-          <div class="btns"><button class="xbtn bg">✓ Approve</button><button class="xbtn bb">✎ Edit</button><button class="xbtn br">✕ Reject</button></div>
-        </div>
-        <div class="s-section">Practice — what it would have done</div>
-        <div class="tk">
-          <div class="tid">T-0142 — follow-through</div>
-          <div class="tsub">Nudge the team: customer waiting 26 hours.</div>
-          <div class="btns"><button class="xbtn bg">👍 Good</button><button class="xbtn bb">👎 Not right</button></div>
-        </div>
-        <div style="padding:2px 12px 10px;font-size:0.5rem;color:var(--grey);line-height:1.5;">Your practice ratings &mdash; 🎫 Tickets: 👍 18 · 👎 2 &nbsp; 📅 Bookings: 👍 9 · 👎 1</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Customer page -->
-  <div class="phone-wrap">
-    <div class="phone-label">Your Customer's Support Page</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">Your Business · Support</div><div class="s-dot"></div></div>
-        <div style="padding:10px 12px 4px;">
-          <div style="font-size:0.66rem;font-weight:800;color:#f0f6fc;margin-bottom:3px;">Exterior windows</div>
-          <div style="font-size:0.5rem;color:var(--grey);margin-bottom:6px;">Request T-0147 · code confirmed by text</div>
-          <div class="tags"><span class="tag t-am">Waiting for confirmation</span></div>
-        </div>
-        <div class="s-section">Pick a time</div>
-        <div style="padding:0 10px 6px;display:grid;grid-template-columns:1fr 1fr;gap:5px;">
-          <button class="xbtn bb" style="padding:5px 0;">Tue 9–11</button>
-          <button class="xbtn ba" style="padding:5px 0;">Wed 1–3 ✓</button>
-          <button class="xbtn bb" style="padding:5px 0;">Thu 9–11</button>
-          <button class="xbtn bb" style="padding:5px 0;">Fri 10–12</button>
-        </div>
-        <div style="padding:0 10px 8px;"><button class="xbtn bb" style="width:100%;padding:5px 0;">⏩ Tell me if an earlier time opens</button></div>
-        <div class="s-section">Messages</div>
-        <div class="tk">
-          <div class="quote">Thanks! Your visit is booked for Wed 1–3. We'll text you the day before.<br>— Sunny (virtual assistant)</div>
-        </div>
-        <div style="padding:0 10px 10px;display:flex;gap:5px;">
-          <button class="xbtn bb" style="flex:1;padding:5px 0;">↩ Reply</button>
-          <button class="xbtn bg" style="flex:1;padding:5px 0;">💳 Pay now</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
+<div class="phone-wrap">
+<div class="phone-label">Your Tickets</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/desk-tickets.webp" width="600" height="1233" alt="Service Desk app: My tickets, each with its status and how long it has been waiting" decoding="async"></div></div>
 </div>
+<div class="phone-wrap">
+<div class="phone-label">Work a Ticket</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/desk-ticket.webp" width="600" height="1233" alt="Service Desk app: One ticket with Open, In Progress, On Hold, Fixed and Closed buttons" decoding="async"></div></div>
+</div>
+<div class="phone-wrap">
+<div class="phone-label">Your Customer&rsquo;s Support Page</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/desk-support.webp" width="600" height="1233" alt="Service Desk app: The Request service page a customer fills in" decoding="async"></div></div>
+</div>
+</div>
+<p class="shot-note">Real app screens with sample data.</p>
 
 <!-- FEATURES -->
 <section class="features-section">
@@ -308,7 +231,7 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
       <div class="mode"><b style="color:var(--purple);">◯ Practice mode</b><p>See what it would do without it touching anything. Rate each result and switch on when you're ready.</p></div>
     </div>
     <p class="note">The agent always says it's a virtual assistant, never takes payments, and anything its rules refuse lands in your approval list with the reason.
-    AI agents run on your own Claude (Anthropic) or Grok (xAI) API key &mdash; usage is billed by that AI company, and the agents stop when your monthly budget is reached.
+    AI agents run on your own Claude, Grok or Muse API key &mdash; usage is billed by that AI company, and the agents stop when your monthly budget is reached.
     Without a key, the Service Desk works just as well by hand.</p>
   </div>
 </section>
@@ -344,6 +267,9 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
   <span class="footer-brand">AI-Prowler</span>
   <ul class="footer-links">
     <li><a href="index.html">Home</a></li>
+    <li><a href="lexi-app.html">Lexi App</a></li>
+    <li><a href="estimator-app.html">Estimator App</a></li>
+    <li><a href="crm-app.html">CRM App</a></li>
     <li><a href="jobs-pwa.html">Contractor Jobs App</a></li>
     <li><a href="remote-pwa.html">Remote Control App</a></li>
     <li><a href="privacy.html">Privacy</a></li>

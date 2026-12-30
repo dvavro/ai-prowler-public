@@ -42,9 +42,11 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.92); b
 .phone-showcase { padding: 20px 5% 80px; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
 .phone-wrap { flex-shrink: 0; }
 .phone-label { text-align: center; font-size: 0.78rem; color: var(--grey); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
-.phone { width: 260px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px var(--acc-dim), 0 20px 60px rgba(0,0,0,0.6); }
+.phone { width: 292px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 36px; padding: 12px; box-shadow: 0 0 60px var(--acc-dim), 0 20px 60px rgba(0,0,0,0.6); }
 .phone-notch { width: 80px; height: 22px; background: #0a0f14; border-radius: 0 0 14px 14px; margin: 0 auto 10px; border: 2px solid #2a3040; border-top: none; }
-.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 480px; }
+.phone-screen img { display: block; width: 100%; height: auto; }
+.shot-note { text-align: center; font-size: 0.8rem; color: var(--grey); margin: -3.4rem 5% 3.5rem; }
+.phone-screen { background: #0d1117; border-radius: 24px; overflow: hidden; min-height: 0; }
 .s-nav { border-bottom: 1px solid #21262d; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
 .s-nav-title { font-size: 0.72rem; font-weight: 700; color: #f0f6fc; }
 .s-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 6px var(--acc); }
@@ -134,79 +136,20 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
 </section>
 
 <div class="phone-showcase">
-
-  <!-- Dashboard -->
-  <div class="phone-wrap">
-    <div class="phone-label">Team at a Glance</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">💼 HR Admin</div><div class="s-dot"></div></div>
-        <div class="tiles">
-          <div class="tile"><div class="tile-n">12</div><div class="tile-l">Employees</div></div>
-          <div class="tile"><div class="tile-n">2</div><div class="tile-l">Onboarding</div></div>
-          <div class="tile"><div class="tile-n">3</div><div class="tile-l">PTO requests</div></div>
-          <div class="tile"><div class="tile-n">5</div><div class="tile-l">Tasks due</div></div>
-        </div>
-        <div class="s-section">Needs your attention</div>
-        <div class="row hi"><div><div class="r-name">PTO — Jordan Reyes</div><div class="r-sub">Oct 20 – Oct 22 · 3 days</div></div><span class="tag t-acc">Approve</span></div>
-        <div class="row"><div><div class="r-name">I-9 due — Sam Patel</div><div class="r-sub">Start date Oct 16</div></div><span class="tag t-or">Due in 2d</span></div>
-        <div class="row"><div><div class="r-name">Forklift cert expiring</div><div class="r-sub">Chris Owens · Nov 1</div></div><span class="tag t-or">Renew</span></div>
-        <div class="row"><div><div class="r-name">Incident report filed</div><div class="r-sub">Warehouse · today 9:14 AM</div></div><span class="tag t-gr">Review</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Onboarding -->
-  <div class="phone-wrap">
-    <div class="phone-label">Onboarding Checklist</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">📋 Sam Patel</div><div style="font-size:0.5rem;color:var(--acc);">● Onboarding</div></div>
-        <div style="padding:8px 12px 6px;">
-          <div style="font-size:0.55rem;color:var(--grey);">Field Technician · Starts Oct 16</div>
-          <div class="bar"><i style="width:62%"></i></div>
-          <div style="font-size:0.48rem;color:var(--grey);margin-top:3px;">5 of 8 steps complete</div>
-        </div>
-        <div class="s-section">Steps</div>
-        <div class="row"><div class="r-name">✓ Offer letter signed</div><span class="tag t-gn">Done</span></div>
-        <div class="row"><div class="r-name">✓ W-4 received</div><span class="tag t-gn">Done</span></div>
-        <div class="row"><div class="r-name">✓ Direct deposit set up</div><span class="tag t-gn">Done</span></div>
-        <div class="row"><div class="r-name">✓ Handbook acknowledged</div><span class="tag t-gn">Done</span></div>
-        <div class="row"><div class="r-name">✓ Portal account created</div><span class="tag t-gn">Done</span></div>
-        <div class="row hi"><div class="r-name">I-9 verification</div><span class="tag t-or">Due</span></div>
-        <div class="row"><div class="r-name">Safety orientation</div><span class="tag t-gr">Pending</span></div>
-        <div class="row"><div class="r-name">Equipment issued</div><span class="tag t-gr">Pending</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Time & Attendance -->
-  <div class="phone-wrap">
-    <div class="phone-label">Clock-In Log</div>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="s-nav"><div class="s-nav-title">📍 Clock In/Out Log</div><div class="s-dot"></div></div>
-        <div style="padding:8px 12px 4px;display:flex;justify-content:space-between;">
-          <div style="font-size:0.65rem;font-weight:700;color:#f0f6fc;">Today</div>
-          <div style="font-size:0.55rem;color:var(--acc);">9 on the clock</div>
-        </div>
-        <div class="row"><div><div class="r-name">Jordan Reyes</div><div class="r-sub">In 7:02 AM · Main St site</div></div><div class="r-big">4h 31m</div></div>
-        <div class="row"><div><div class="r-name">Chris Owens</div><div class="r-sub">In 7:15 AM · Warehouse</div></div><div class="r-big">4h 18m</div></div>
-        <div class="row"><div><div class="r-name">Taylor Kim</div><div class="r-sub">In 8:00 AM · Office</div></div><div class="r-big">3h 33m</div></div>
-        <div class="row"><div><div class="r-name">Alex Moreno</div><div class="r-sub">7:00 – 11:30 AM · Lunch</div></div><div class="r-big" style="color:var(--grey);">4h 30m</div></div>
-        <div class="s-section">This pay period</div>
-        <div class="tiles">
-          <div class="tile"><div class="tile-n">412h</div><div class="tile-l">Regular</div></div>
-          <div class="tile"><div class="tile-n">18h</div><div class="tile-l">Overtime</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+<div class="phone-wrap">
+<div class="phone-label">Your Team</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/hr-employees.webp" width="600" height="1233" alt="HR Admin app: The employee list with each person&rsquo;s status" decoding="async"></div></div>
 </div>
+<div class="phone-wrap">
+<div class="phone-label">What&rsquo;s Due This Week</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/hr-schedule.webp" width="600" height="1233" alt="HR Admin app: This week&rsquo;s HR tasks for each new hire" decoding="async"></div></div>
+</div>
+<div class="phone-wrap">
+<div class="phone-label">Employee Files</div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="screens/hr-files.webp" width="600" height="1233" alt="HR Admin app: A file folder for every employee" decoding="async"></div></div>
+</div>
+</div>
+<p class="shot-note">Real app screens with sample data.</p>
 
 <section class="features-section">
   <div class="features-inner">
@@ -250,7 +193,7 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
     <h2>Give your business a real HR department.</h2>
     <p>The HR Admin App is included with AI-Prowler Business and runs on your own AI-Prowler server. Turn it on in the server&rsquo;s Settings &rarr; MCP Tool Configuration, then scan the QR code on the Settings tab to add it to your phone.</p>
     <div class="hero-actions">
-      <a href="index.html#pricing" class="btn-primary">Get AI-Prowler Business — $20/seat &rarr;</a>
+      <a href="index.html#pricing" class="btn-primary">Get AI-Prowler Business — $10/seat &rarr;</a>
       <a href="hr-portal-pwa.html" class="btn-outline">See HR Employee Portal →</a>
     </div>
   </div>
@@ -260,6 +203,9 @@ footer { border-top: 1px solid var(--navy-border); padding: 2rem 5%; display: fl
   <span class="footer-brand">AI-Prowler</span>
   <ul class="footer-links">
     <li><a href="index.html">Home</a></li>
+    <li><a href="lexi-app.html">Lexi App</a></li>
+    <li><a href="estimator-app.html">Estimator App</a></li>
+    <li><a href="crm-app.html">CRM App</a></li>
     <li><a href="remote-pwa.html">Remote Control App</a></li>
     <li><a href="jobs-pwa.html">Contractor Jobs App</a></li>
     <li><a href="hr-admin-pwa.html">HR Admin App</a></li>

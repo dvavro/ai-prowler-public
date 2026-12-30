@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>AI-Prowler — Your Documents. Claude, Muse, Grok, and Grok Bot AI. Any Device.</title>
-<meta name="description" content="AI-Prowler is a free Windows desktop app that gives Claude, Muse, Grok, and Grok Bot AI 100+ tools and instant search over your local documents. $10/month adds mobile access plus the Remote Control, Contractor Jobs and Service Desk apps, with AI agents that work them for you. $20/month/seat for full team server mode with the HR Admin and HR Employee Portal apps. Your data stays on your machine.">
+<meta name="description" content="AI-Prowler is a free Windows desktop app that gives Claude, Muse, Grok, and Grok Bot AI 400+ tools and instant search over your local documents. New in version 10: Lexi, your AI assistant, the Estimator and the CRM. $10/month puts them on your phone with the Contractor Jobs, Service Desk and Remote Control apps, and AI agents that work them for you. $10/month/seat for full team server mode, where the crew can share one AI key through Lexi, with the HR Admin and HR Employee Portal apps. Your data stays on your machine.">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -598,6 +598,18 @@ letter-spacing: -0.01em;
 }
 .hero-pitch strong { color: var(--white); }
 .hero-pitch em { font-style: normal; color: var(--green); }
+.bizbox { max-width: 980px; margin: 3.5rem auto 0; text-align: left; background: var(--navy); border: 1px solid var(--navy-border); border-radius: 16px; padding: 2rem 1.8rem; }
+.bizbox h3 { font-size: 1.35rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.6rem; }
+.bizbox > p:not(.apps-caption) { font-size: 0.95rem; color: var(--grey-light); max-width: 720px; }
+.biz td { color: var(--white); font-weight: 600; }
+.biz td .y { color: var(--green); font-size: 1rem; }
+.biz td .s { color: #FBBF24; font-size: 1rem; }
+.biz tr.grp th { text-align: left; background: rgba(77,166,255,0.1); color: var(--blue-bright); font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.7rem 0.5rem; }
+.biz .big { display: block; color: var(--green); font-weight: 800; font-size: 1.15rem; }
+.biz td .n { color: var(--grey); font-weight: 500; }
+.biz tr.sum th, .biz tr.sum td { background: rgba(34,197,94,0.1); color: var(--green); font-weight: 800; font-size: 1.05rem; }
+@media (max-width: 640px) { .bizbox { padding: 1.3rem 0.9rem; } .biz { table-layout: fixed; } .biz.c { font-size: 0.72rem; } .biz.c th, .biz.c td { padding: 0.5rem 0.12rem; } .biz.c .apps-note { font-size: 0.6rem; line-height: 1.3; } .biz.c thead th { font-size: 0.68rem; } .biz th:first-child { width: 31%; } .biz.r th:first-child { width: 21%; } .biz.r { font-size: 0.7rem; } .biz.r .apps-note { font-size: 0.58rem; line-height: 1.25; } .biz.r th, .biz.r td { padding: 0.5rem 0.12rem; overflow-wrap: break-word; } .biz.r thead th { font-size: 0.66rem; } .biz tr.sum th, .biz tr.sum td { font-size: 0.8rem; } }
+@media (max-width: 380px) { .biz.r thead th { font-size: 0.58rem; letter-spacing: -0.02em; } }
 .apps-table-wrap { overflow-x: auto; margin-top: 1rem; }
 .apps-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .apps-table th, .apps-table td { border-bottom: 1px solid var(--navy-border); padding: 0.6rem 0.5rem; text-align: center; vertical-align: middle; }
@@ -620,10 +632,19 @@ letter-spacing: -0.01em;
 .sc[data-app="portal"] { --acc: #F59E0B; --acc-dim: rgba(245,158,11,0.12); --acc-border: rgba(245,158,11,0.35); }
 .sc[data-app="desk"]   { --acc: #22D3EE; --acc-dim: rgba(34,211,238,0.12); --acc-border: rgba(34,211,238,0.35); }
 .sc[data-app="admin"]  { --acc: #A855F7; --acc-dim: rgba(168,85,247,0.12); --acc-border: rgba(168,85,247,0.35); }
+.sc[data-app="lexi"]   { --acc: #F472B6; --acc-dim: rgba(244,114,182,0.12); --acc-border: rgba(244,114,182,0.35); }
+.sc[data-app="est"]    { --acc: #F97316; --acc-dim: rgba(249,115,22,0.12); --acc-border: rgba(249,115,22,0.35); }
+.sc[data-app="crm"]    { --acc: #818CF8; --acc-dim: rgba(129,140,248,0.14); --acc-border: rgba(129,140,248,0.4); }
+.new-pill { display: inline-block; background: var(--green); color: var(--navy); font-family: var(--sans); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 999px; vertical-align: middle; margin-left: 0.35rem; }
+.sc-tab .new-pill { font-size: 0.55rem; padding: 0 0.35rem; margin-left: 0.2rem; }
+.m-face { display: block; width: 100%; height: 170px; object-fit: cover; object-position: 50% 22%; }
+.m-me, .m-her { font-size: 0.56rem; line-height: 1.4; color: #f0f6fc; border-radius: 10px; padding: 6px 9px; margin: 7px 10px 0; }
+.m-me { background: #21262d; margin-left: 42px; }
+.m-her { background: var(--acc-dim); border: 1px solid var(--acc-border); margin-right: 28px; }
 .sc-kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--grey); margin-bottom: 0.9rem; }
 .sc-kicker b { color: var(--white); font-weight: 700; }
-.sc-copy { min-height: 250px; display: flex; flex-direction: column; }
+.sc-copy { min-height: 326px; display: flex; flex-direction: column; }
 .sc-app { display: none; }
 .sc-app.on { display: block; animation: scIn 0.45s ease both; }
 .sc-name { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: var(--white); }
@@ -645,12 +666,14 @@ letter-spacing: -0.01em;
 .sc.paused .sc-tab.on .sc-bar i { animation-play-state: paused; }
 .sc-hint { font-size: 0.7rem; color: var(--grey); margin-top: 0.6rem; }
 /* phone */
-.sc-phone { text-align: left; width: 236px; background: #0a0f14; border: 2px solid #2a3040; border-radius: 34px; padding: 10px;
+.sc-phone { text-align: left; width: 270px; margin: 0 auto; background: #0a0f14; border: 2px solid #2a3040; border-radius: 34px; padding: 10px;
   box-shadow: 0 0 50px var(--acc-dim), 0 18px 50px rgba(0,0,0,0.55); transition: box-shadow 0.5s; }
 .sc-notch { width: 74px; height: 18px; background: #0a0f14; border: 2px solid #2a3040; border-top: none;
   border-radius: 0 0 12px 12px; margin: 0 auto 8px; }
-.sc-screen { position: relative; height: 430px; background: #0d1117; border-radius: 22px; overflow: hidden; }
+.sc-screen { position: relative; height: 506px; background: #0d1117; border-radius: 22px; overflow: hidden; }
 .sc-s { position: absolute; inset: 0; opacity: 0; transform: translateX(14px); transition: opacity 0.4s ease, transform 0.4s ease; pointer-events: none; }
+.sc-s img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.sc-note { font-size: 0.72rem; color: var(--grey); text-align: center; margin-top: 0.7rem; }
 .sc-s.on { opacity: 1; transform: none; }
 .sc-dots { display: flex; justify-content: center; gap: 6px; margin-top: 9px; }
 .sc-dots i { width: 6px; height: 6px; border-radius: 50%; background: #2a3040; transition: background 0.3s; }
@@ -700,10 +723,10 @@ letter-spacing: -0.01em;
   .sc-line { margin-left: auto; margin-right: auto; }
   .sc-tabs { width: 100%; }
   .sc-tab { text-align: center; font-size: 0.68rem; }
-  .sc-phone { width: 220px; }
+  .sc-phone { width: 250px; }
   .sc-ways { grid-template-columns: 1fr; }
   .sc-badge { flex-wrap: wrap; justify-content: center; text-align: center; }
-  .sc-screen { height: 400px; }
+  .sc-screen { height: 465px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-tab.on .sc-bar i { animation: none; width: 100%; }
@@ -792,17 +815,18 @@ wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
 <section class="hero">
 <p class="hero-pitch"><strong>AI-Prowler&trade;</strong> &mdash; the fastest way to integrate <em>the most advanced AI</em> into your business.</p>
 <!-- ── MOBILE APP SHOWCASE ── -->
-<div class="sc" id="app-showcase" data-app="remote" aria-roledescription="carousel" aria-label="AI-Prowler mobile apps">
+<div class="sc" id="app-showcase" data-app="lexi" aria-roledescription="carousel" aria-label="AI-Prowler mobile apps">
 <div class="sc-copy">
-<p class="sc-kicker"><b>5 mobile apps</b> for your business &middot; no app store needed</p>
-<div class="sc-app" data-k="remote"><div class="sc-name">Remote Control <span>App</span></div><p class="sc-line">Your whole knowledge base in your pocket. Search every document, grab any file from your PC, and upload job photos straight from your phone.</p><span class="sc-badge">&#10003; Included in the Mobile subscription <small>&middot; $10/mo &middot; personal install</small></span></div><div class="sc-app" data-k="jobs"><div class="sc-name">Contractor <span>Jobs</span> App</div><p class="sc-line">Your crew's day on one screen: today's schedule, one-tap clock in and out, before-and-after photos, and invoices sent before they leave the driveway.</p><span class="sc-badge">&#10003; Included in the Mobile &amp; Business Server subscriptions</span></div><div class="sc-app" data-k="desk"><div class="sc-name">Service <span>Desk</span> App</div><p class="sc-line">Every customer request in one place: tickets, bookings and one-tap approvals &mdash; plus your own customer website for booking, quotes, online shopping and payment, service tickets and an AI assistant.</p><span class="sc-badge">&#10003; Included in the Mobile &amp; Business Server subscriptions</span></div><div class="sc-app" data-k="portal"><div class="sc-name">HR <span>Employee Portal</span> App</div><p class="sc-line">Self-service for every employee: time clock, schedule, PTO requests, pay and benefits, the handbook, trainings, and an AI assistant for HR questions.</p><span class="sc-badge">&#10003; Included in the Business Server subscription</span></div><div class="sc-app" data-k="admin"><div class="sc-name">HR <span>Admin</span> App</div><p class="sc-line">Run HR from your phone, from hire to retire: recruiting, onboarding with I-9 and W-4 tracking, time and attendance, payroll records, compliance and offboarding.</p><span class="sc-badge">&#10003; Included in the Business Server subscription</span></div>
-<div class="sc-tabs" role="tablist"><button type="button" class="sc-tab" data-i="0"><span class="sc-bar"><i></i></span>Remote Control</button><button type="button" class="sc-tab" data-i="1"><span class="sc-bar"><i></i></span>Contractor Jobs</button><button type="button" class="sc-tab" data-i="2"><span class="sc-bar"><i></i></span>Service Desk</button><button type="button" class="sc-tab" data-i="3"><span class="sc-bar"><i></i></span>HR Employee Portal</button><button type="button" class="sc-tab" data-i="4"><span class="sc-bar"><i></i></span>HR Admin</button></div>
+<p class="sc-kicker"><b>8 mobile apps</b> for your business &middot; no app store needed</p>
+<div class="sc-app" data-k="lexi"><div class="sc-name">Meet <span>Lexi</span> <i class="new-pill" style="font-style:normal;">New</i></div><p class="sc-line">Your AI assistant in every app. Talk or type: she shows you how, explains it, or does it for you once you approve. Add a customer, check your day, find who owes you.</p><span class="sc-badge">&#10003; Included in the Mobile &amp; Business Server subscriptions</span></div><div class="sc-app" data-k="est"><div class="sc-name"><span>Estimator</span> App <i class="new-pill" style="font-style:normal;">New</i></div><p class="sc-line">Highlight a driveway on a satellite map or upload construction plans, and get a priced quote. 21 trades and 10 services, with pictures of the job for your customer.</p><span class="sc-badge">&#10003; Included in the Mobile &amp; Business Server subscriptions</span></div><div class="sc-app" data-k="crm"><div class="sc-name"><span>CRM</span> App <i class="new-pill" style="font-style:normal;">New</i></div><p class="sc-line">Every customer, lead, deal and follow-up in one place, a Request-a-bid page for your website, and a Bid Scout that finds public bids for your trades.</p><span class="sc-badge">&#10003; Included in the Mobile &amp; Business Server subscriptions</span></div><div class="sc-app" data-k="jobs"><div class="sc-name">Contractor <span>Jobs</span> App</div><p class="sc-line">Your crew's day on one screen: today's schedule, one-tap clock in and out, before-and-after photos, and invoices sent before they leave the driveway.</p><span class="sc-badge">&#10003; Included in the Mobile &amp; Business Server subscriptions</span></div><div class="sc-app" data-k="desk"><div class="sc-name">Service <span>Desk</span> App</div><p class="sc-line">Every customer request in one place: tickets, bookings and one-tap approvals &mdash; plus your own customer website for booking, quotes, online shopping and payment, service tickets and an AI assistant.</p><span class="sc-badge">&#10003; Included in the Mobile &amp; Business Server subscriptions</span></div><div class="sc-app" data-k="remote"><div class="sc-name">Remote Control <span>App</span></div><p class="sc-line">Your whole knowledge base in your pocket. Search every document, grab any file from your PC, and upload job photos straight from your phone.</p><span class="sc-badge">&#10003; Included in the Mobile subscription <small>&middot; $10/mo &middot; personal install</small></span></div><div class="sc-app" data-k="portal"><div class="sc-name">HR <span>Employee Portal</span> App</div><p class="sc-line">Self-service for every employee: time clock, schedule, PTO requests, pay and benefits, the handbook, trainings, and an AI assistant for HR questions.</p><span class="sc-badge">&#10003; Included in the Business Server subscription</span></div><div class="sc-app" data-k="admin"><div class="sc-name">HR <span>Admin</span> App</div><p class="sc-line">Run HR from your phone, from hire to retire: recruiting, onboarding with I-9 and W-4 tracking, time and attendance, payroll records, compliance and offboarding.</p><span class="sc-badge">&#10003; Included in the Business Server subscription</span></div>
+<div class="sc-tabs" role="tablist"><button type="button" class="sc-tab" data-i="0"><span class="sc-bar"><i></i></span>Lexi<span class="new-pill">New</span></button><button type="button" class="sc-tab" data-i="1"><span class="sc-bar"><i></i></span>Estimator<span class="new-pill">New</span></button><button type="button" class="sc-tab" data-i="2"><span class="sc-bar"><i></i></span>CRM<span class="new-pill">New</span></button><button type="button" class="sc-tab" data-i="3"><span class="sc-bar"><i></i></span>Contractor Jobs</button><button type="button" class="sc-tab" data-i="4"><span class="sc-bar"><i></i></span>Service Desk</button><button type="button" class="sc-tab" data-i="5"><span class="sc-bar"><i></i></span>Remote Control</button><button type="button" class="sc-tab" data-i="6"><span class="sc-bar"><i></i></span>HR Employee Portal</button><button type="button" class="sc-tab" data-i="7"><span class="sc-bar"><i></i></span>HR Admin</button></div>
 <p class="sc-hint">Tap an app to see it &middot; <a href="#mobile-apps" style="color:var(--blue-bright);text-decoration:none;">compare plans &rarr;</a></p>
 </div>
-<div><div class="sc-phone" aria-hidden="true"><div class="sc-notch"></div><div class="sc-screen"><div class="sc-group" data-k="remote"><div class="sc-s"><div class="m-nav"><div class="m-title">🖥️ AI-Prowler Remote</div><div class="m-dot"></div></div><div class="m-tiles"><div class="m-tile"><div class="m-tn">3.8k</div><div class="m-tl">Chunks</div></div><div class="m-tile"><div class="m-tn">12</div><div class="m-tl">Tracked dirs</div></div><div class="m-tile"><div class="m-tn">65+</div><div class="m-tl">File types</div></div><div class="m-tile"><div class="m-tn">100+</div><div class="m-tl">MCP tools</div></div></div><div class="m-sec">Status</div><div class="m-row"><div><div class="m-n">Knowledge base</div><div class="m-sub">Ready · searchable</div></div><span class="m-tag t-g">Online</span></div><div class="m-row"><div><div class="m-n">PC connection</div><div class="m-sub">Secure tunnel</div></div><span class="m-tag t-g">Live</span></div><div class="m-row"><div><div class="m-n">Learnings</div><div class="m-sub">214 saved lessons</div></div><span class="m-tag t-a">View</span></div></div><div class="sc-s"><div class="m-nav"><div class="m-title">🔍 Search</div><div class="m-dot"></div></div><div class="m-search">Johnson contract payment terms</div><div class="m-sec">Top results</div><div class="m-row hi"><div><div class="m-n">Johnson_Contract_2024.pdf</div><div class="m-sub">§4.2 net-30, 1.5% late fee</div></div><span class="m-tag t-a">0.91</span></div><div class="m-row"><div><div class="m-n">Invoices_Q3.xlsx</div><div class="m-sub">Johnson — paid in 12 days</div></div><span class="m-tag t-a">0.78</span></div><div class="m-row"><div><div class="m-n">Email: Re: early-pay discount</div><div class="m-sub">10% if paid in 10 days</div></div><span class="m-tag t-a">0.74</span></div></div><div class="sc-s"><div class="m-nav"><div class="m-title">📁 Files</div><div class="m-dot"></div></div><div class="m-sec">Documents › Customers</div><div class="m-row"><div><div class="m-n">📄 Johnson_Contract_2024.pdf</div><div class="m-sub">1.2 MB</div></div><span class="m-tag t-a">⬇ Get</span></div><div class="m-row"><div><div class="m-n">📊 Price_List_2026.xlsx</div><div class="m-sub">84 KB</div></div><span class="m-tag t-a">⬇ Get</span></div><div class="m-row"><div><div class="m-n">📁 Job Photos</div><div class="m-sub">38 files</div></div><span class="m-tag t-n">Open</span></div><div class="m-btn solid">📷 Upload photo to PC</div></div></div><div class="sc-group" data-k="jobs"><div class="sc-s"><div class="m-nav"><div class="m-title">🔧 Contractor Jobs</div><div class="m-dot"></div></div><div class="m-sec">Today · 3 jobs</div><div class="m-row hi"><div><div class="m-n">08:00 · Johnson Residence</div><div class="m-sub">Window wash · 1234 Oak St</div></div><span class="m-tag t-o">Due now</span></div><div class="m-row"><div><div class="m-n">10:30 · Harbor Cafe</div><div class="m-sub">Pressure wash · Beachside Dr</div></div><span class="m-tag t-n">Next</span></div><div class="m-row"><div><div class="m-n">07:00 · Martinez Home</div><div class="m-sub">Solar panel clean</div></div><span class="m-tag t-g">Done</span></div><div class="m-btn solid">⏱ Clock In</div><div class="m-btn ghost">📍 Navigate</div></div><div class="sc-s"><div class="m-nav"><div class="m-title">Johnson Residence</div><div class="m-dot"></div></div><div class="m-hero"><div class="m-sub">On the clock</div><div class="m-clock">01:42:10</div><div class="m-sub">Started 8:00 AM · Quote $280</div></div><div class="m-sec">Photos</div><div class="m-row"><div><div class="m-n">🏠 Before</div><div class="m-sub">8:03 AM</div></div><span class="m-tag t-g">✓</span></div><div class="m-row"><div><div class="m-n">✨ After</div><div class="m-sub">9:38 AM</div></div><span class="m-tag t-g">✓</span></div><div class="m-btn solid">⏹ Clock Out</div></div><div class="sc-s"><div class="m-nav"><div class="m-title">🧾 Invoice</div><div class="m-dot"></div></div><div class="m-sec">Johnson Residence</div><div class="m-kv">Window wash <b>$280.00</b></div><div class="m-kv">Tax (7%) <b>$19.60</b></div><div class="m-row hi" style="margin-top:6px"><div class="m-n">Total due</div><span class="m-big" style="font-size:0.9rem">$299.60</span></div><div class="m-btn solid">📧 Email invoice</div><div class="m-btn ghost">💬 Text invoice</div></div></div><div class="sc-group" data-k="desk"><div class="sc-s"><div class="m-nav"><div class="m-title">🎫 Service Desk</div><div class="m-dot"></div></div><div class="m-sec">My tickets · 3 open</div><div class="m-row hi"><div><div class="m-n">T-0142 · Gutter overflowing</div><div class="m-sub">Rivera Family · 26h waiting</div></div><span class="m-tag t-o">Overdue</span></div><div class="m-row"><div><div class="m-n">T-0145 · Quote for 12 windows</div><div class="m-sub">Harbor Cafe · 🤖 reply drafted</div></div><span class="m-tag t-a">New</span></div><div class="m-row"><div><div class="m-n">T-0139 · Streaks on patio doors</div><div class="m-sub">Lee Residence</div></div><span class="m-tag t-g">Fixed</span></div><div class="m-btn solid">↩ Reply</div></div><div class="sc-s"><div class="m-nav"><div class="m-title">🤖 Agent</div><div class="m-dot"></div></div><div class="m-sec">Waiting for your OK</div><div class="m-row hi"><div><div class="m-n">T-0145 · first reply</div><div class="m-sub">“Could you send a couple of photos? I can then offer a visit this week.”</div></div><span class="m-tag t-a">90%</span></div><div class="m-btn solid">✓ Approve</div><div class="m-btn ghost">✎ Edit</div><div class="m-sec">Practice ratings</div><div class="m-kv">🎫 Tickets <b>👍 18 · 👎 2</b></div></div><div class="sc-s"><div class="m-nav"><div class="m-title">Support · Your Business</div><div class="m-dot"></div></div><div class="m-sec">Exterior windows · T-0147</div><div class="m-row"><div><div class="m-n">Status</div><div class="m-sub">Waiting for confirmation</div></div><span class="m-tag t-a">Booked</span></div><div class="m-kv">Time <b>Wed 1–3</b></div><div class="m-btn ghost">⏩ Tell me if earlier opens</div><div class="m-btn solid">💳 Pay now</div></div></div><div class="sc-group" data-k="portal"><div class="sc-s"><div class="m-nav"><div class="m-title">🪪 HR Portal</div><div class="m-dot"></div></div><div class="m-sec">Good morning, Jordan</div><div class="m-hero"><div class="m-sub">On the clock</div><div class="m-clock">04:31:12</div><div class="m-sub">Clocked in 7:02 AM</div></div><div class="m-btn solid">⏹ Clock Out</div><div class="m-row"><div><div class="m-n">Shift 7:00 – 3:30</div><div class="m-sub">Main St site</div></div><span class="m-tag t-g">On shift</span></div><div class="m-row"><div><div class="m-n">New message from HR</div><div class="m-sub">Holiday schedule posted</div></div><span class="m-tag t-a">New</span></div></div><div class="sc-s"><div class="m-nav"><div class="m-title">🏖 PTO & Time Off</div><div class="m-dot"></div></div><div class="m-tiles"><div class="m-tile"><div class="m-tn">56h</div><div class="m-tl">PTO left</div></div><div class="m-tile"><div class="m-tn">24h</div><div class="m-tl">Sick left</div></div></div><div class="m-sec">Request</div><div class="m-kv">Dates <b>Oct 20 – 22</b></div><div class="m-kv">Hours <b>24h PTO</b></div><div class="m-btn solid">Submit request</div><div class="m-sec">My requests</div><div class="m-row"><div><div class="m-n">Sep 2</div><div class="m-sub">Sick · 8h</div></div><span class="m-tag t-g">Approved</span></div></div><div class="sc-s"><div class="m-nav"><div class="m-title">📚 Trainings</div><div class="m-dot"></div></div><div class="m-sec">Assigned to you</div><div class="m-row"><div><div class="m-n">New Hire Orientation</div><div class="m-sub"><div class="m-bar"><i style="width:100%"></i></div></div></div><span class="m-tag t-g">Done</span></div><div class="m-row hi"><div><div class="m-n">Workplace Safety</div><div class="m-sub"><div class="m-bar"><i style="width:60%"></i></div></div></div><span class="m-tag t-a">60%</span></div><div class="m-row"><div><div class="m-n">Harassment Prevention</div><div class="m-sub"><div class="m-bar"><i style="width:0%"></i></div></div></div><span class="m-tag t-n">Start</span></div><div class="m-sec">Ask AI-Prowler</div><div class="m-row"><div><div class="m-n">How much PTO do I earn?</div><div class="m-sub">Answer from your handbook</div></div><span class="m-tag t-a">AI</span></div></div></div><div class="sc-group" data-k="admin"><div class="sc-s"><div class="m-nav"><div class="m-title">💼 HR Admin</div><div class="m-dot"></div></div><div class="m-tiles"><div class="m-tile"><div class="m-tn">12</div><div class="m-tl">Employees</div></div><div class="m-tile"><div class="m-tn">2</div><div class="m-tl">Onboarding</div></div><div class="m-tile"><div class="m-tn">3</div><div class="m-tl">PTO requests</div></div><div class="m-tile"><div class="m-tn">5</div><div class="m-tl">Tasks due</div></div></div><div class="m-sec">Needs you</div><div class="m-row hi"><div><div class="m-n">PTO · Jordan Reyes</div><div class="m-sub">Oct 20 – 22</div></div><span class="m-tag t-a">Approve</span></div><div class="m-row"><div><div class="m-n">I-9 due · Sam Patel</div><div class="m-sub">Starts Oct 16</div></div><span class="m-tag t-o">2 days</span></div></div><div class="sc-s"><div class="m-nav"><div class="m-title">📋 Onboarding</div><div class="m-dot"></div></div><div class="m-sec">Sam Patel · Field Tech</div><div style="padding:0 12px 6px"><div class="m-bar"><i style="width:62%"></i></div><div class="m-sub" style="margin-top:3px">5 of 8 steps done</div></div><div class="m-row"><div><div class="m-n">Offer letter signed</div><div class="m-sub"></div></div><span class="m-tag t-g">Done</span></div><div class="m-row"><div><div class="m-n">W-4 received</div><div class="m-sub"></div></div><span class="m-tag t-g">Done</span></div><div class="m-row hi"><div><div class="m-n">I-9 verification</div><div class="m-sub"></div></div><span class="m-tag t-o">Due</span></div><div class="m-row"><div><div class="m-n">Safety orientation</div><div class="m-sub"></div></div><span class="m-tag t-n">Pending</span></div></div><div class="sc-s"><div class="m-nav"><div class="m-title">📍 Clock-In Log</div><div class="m-dot"></div></div><div class="m-sec">Today · 9 on the clock</div><div class="m-row"><div><div class="m-n">Jordan Reyes</div><div class="m-sub">In 7:02 · Main St site</div></div><span class="m-big">4h 31m</span></div><div class="m-row"><div><div class="m-n">Chris Owens</div><div class="m-sub">In 7:15 · Warehouse</div></div><span class="m-big">4h 18m</span></div><div class="m-row"><div><div class="m-n">Taylor Kim</div><div class="m-sub">In 8:00 · Office</div></div><span class="m-big">3h 33m</span></div><div class="m-sec">This pay period</div><div class="m-tiles"><div class="m-tile"><div class="m-tn">412h</div><div class="m-tl">Regular</div></div><div class="m-tile"><div class="m-tn">18h</div><div class="m-tl">Overtime</div></div></div></div></div></div></div><div class="sc-dots"><i></i><i></i><i></i></div></div>
+<div><div class="sc-phone" aria-hidden="true"><div class="sc-notch"></div><div class="sc-screen"><div class="sc-group" data-k="lexi"><div class="sc-s"><img src="screens/lexi-next.webp" width="600" height="1233" alt="" decoding="async"></div><div class="sc-s"><img src="screens/lexi-show-me.webp" width="600" height="1233" alt="" decoding="async"></div><div class="sc-s"><img src="screens/lexi-approve.webp" width="600" height="1233" alt="" decoding="async"></div></div><div class="sc-group" data-k="est"><div class="sc-s"><img src="screens/estimator-map.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/estimator-job.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/estimator-price.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div></div><div class="sc-group" data-k="crm"><div class="sc-s"><img src="screens/crm-sales.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/crm-bids.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/crm-customers.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div></div><div class="sc-group" data-k="jobs"><div class="sc-s"><img src="screens/jobs-today.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/jobs-detail.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/jobs-calendar.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div></div><div class="sc-group" data-k="desk"><div class="sc-s"><img src="screens/desk-tickets.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/desk-ticket.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/desk-support.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div></div><div class="sc-group" data-k="remote"><div class="sc-s"><img src="screens/remote-dashboard.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/remote-files.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/remote-permissions.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div></div><div class="sc-group" data-k="portal"><div class="sc-s"><img src="screens/portal-home.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/portal-time-off.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/portal-help.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div></div><div class="sc-group" data-k="admin"><div class="sc-s"><img src="screens/hr-employees.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/hr-schedule.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div><div class="sc-s"><img src="screens/hr-files.webp" width="600" height="1233" alt="" loading=lazy decoding="async"></div></div></div></div>
+<p class="sc-note">Real app screens with sample data</p><div class="sc-dots"><i></i><i></i><i></i></div></div>
 <div class="sc-ways">
 <div class="sc-way"><span class="sc-way-ic" aria-hidden="true">&#128073;</span><div><b>Tap: menu-driven controls</b><span>Every app gives you simple menus and one-tap buttons to run your jobs, files and HR from your phone.</span></div></div>
-<div class="sc-way"><span class="sc-way-ic" aria-hidden="true">&#127897;&#65039;</span><div><b>Talk or type: AI chat control</b><span>Use Claude, Muse, Grok, or Grok Bot by voice or text on your phone to work with your data and business tools on your PC &mdash; remotely, from anywhere.</span></div></div>
+<div class="sc-way"><span class="sc-way-ic" aria-hidden="true">&#127897;&#65039;</span><div><b>Talk or type: AI chat control</b><span>Ask Lexi in any app, or use Claude, Muse, Grok, or Grok Bot, by voice or text on your phone to work with the data and business tools on your PC &mdash; from anywhere.</span></div></div>
 </div>
 </div>
 <script>
@@ -911,7 +935,7 @@ then builds a private ChromaDB vector database on your machine.</p>
 <div class="step-num">02</div>
 <h3>Ask Claude, Muse, Grok, or Grok Bot anything</h3>
 <p>Open Claude Desktop, or connect Claude.ai, Muse, Grok, or Grok Bot on the web or mobile.
-Your AI automatically discovers AI-Prowler&rsquo;s 100+ tools via MCP and uses them to search, expand, and reason over your
+Your AI automatically discovers AI-Prowler&rsquo;s 400+ tools via MCP and uses them to search, expand, and reason over your
 documents &mdash; going as deep as needed to answer your question.</p>
 </div>
 <div class="step">
@@ -930,8 +954,29 @@ Claude.ai, Muse, Grok, or Grok Bot from your phone, tablet, or any browser to re
 <div class="features-inner">
 <p class="section-label">Features</p>
 <h2 class="section-title">Everything Claude, Muse, Grok, and Grok Bot AI need to know your business.</h2>
-<p class="section-sub">100+ MCP tools. Bilingual English &amp; Spanish indexing. Zero cloud uploads.</p>
+<p class="section-sub">400+ MCP tools. Bilingual English &amp; Spanish indexing. Zero cloud uploads.</p>
 <div class="features-grid">
+<div class="feature-card">
+<span class="feature-icon">&#128172;</span>
+<h3>Lexi, Your AI Assistant <span class="new-pill">New</span></h3>
+<p>Talk or type in every app. Lexi shows you how to do something, explains it,
+or does it for you once you approve. Lost on a page? She tells you what to do next.
+<a href="lexi-app.html" style="color:var(--blue-bright);">Meet Lexi &rarr;</a></p>
+</div>
+<div class="feature-card">
+<span class="feature-icon">&#128208;</span>
+<h3>Estimator <span class="new-pill">New</span></h3>
+<p>Measure driveways on a satellite map, take off construction plans, and send quotes
+with pictures of the job. 21 trades and 10 services. Won quotes become jobs.
+<a href="estimator-app.html" style="color:var(--blue-bright);">See the Estimator &rarr;</a></p>
+</div>
+<div class="feature-card">
+<span class="feature-icon">&#129309;</span>
+<h3>CRM &amp; Public Bids <span class="new-pill">New</span></h3>
+<p>Customers, leads, deals, follow-ups and marketing in one app, plus a Bid Scout
+that finds public bids and checks them against your licenses and insurance.
+<a href="crm-app.html" style="color:var(--blue-bright);">See the CRM &rarr;</a></p>
+</div>
 <div class="feature-card">
 <span class="feature-icon">&#128269;</span>
 <h3>Agentic RAG Search</h3>
@@ -949,8 +994,8 @@ no retraining, no GPU required.</p>
 <div class="feature-card">
 <span class="feature-icon">&#128241;</span>
 <h3>Mobile Contractor Field Service Jobs Tool</h3>
-<p>Built-in route optimization, weather checks, job tracking spreadsheet
-integration, SMS and WhatsApp messaging for field crew &mdash; all from
+<p>Built-in route optimization, weather checks, job tracking and invoicing,
+SMS and WhatsApp messaging for field crew &mdash; from the Jobs app, Lexi, or
 a Claude, Muse, Grok, or Grok Bot conversation.</p>
 </div>
 <div class="feature-card">
@@ -961,8 +1006,8 @@ Service Desk mobile app &mdash; queues, board view, approvals and reports.</p>
 </div>
 <div class="feature-card">
 <span class="feature-icon">&#129302;</span>
-<h3>Four AI Agents</h3>
-<p>AI agents that work your Service Desk, bookings, jobs and HR around the
+<h3>Five AI Agents</h3>
+<p>AI agents that work your Service Desk, bookings, jobs, leads and HR around the
 clock &mdash; sorting, replying, scheduling, invoicing and following up.
 You program every step: off, suggest-and-wait, or fully automatic.
 <a href="#agents" style="color:var(--blue-bright);">See the agents &rarr;</a></p>
@@ -997,14 +1042,14 @@ in sync automatically.</p>
 <section id="agents" style="padding:80px 5%;">
 <div style="max-width:1100px;margin:0 auto;">
 <p class="section-label">AI Agents</p>
-<h2 class="section-title">Four AI agents. Your four apps. Your rules.</h2>
+<h2 class="section-title">Five AI agents. Your apps. Your rules.</h2>
 <p class="section-sub" style="margin-bottom:3rem;">
 Each agent works one part of your business around the clock &mdash; reading what comes in,
 deciding what to do next, and either doing it or lining it up for your OK. You decide exactly
 how much each one is allowed to do, step by step.
 </p>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-bottom:3rem;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1.2rem;margin-bottom:3rem;">
 
 <div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:16px;padding:1.6rem;">
 <div style="font-size:2rem;margin-bottom:0.6rem;">&#127915;</div>
@@ -1042,6 +1087,19 @@ how much each one is allowed to do, step by step.
 <li>&rarr; Flags jobs running long or crews still clocked in</li>
 <li>&rarr; Drafts invoices, sends payment reminders, books the next visit</li>
 <li>&rarr; Plans the week, routes each day and sends each crew its route</li>
+</ul>
+</div>
+
+<div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:16px;padding:1.6rem;">
+<div style="font-size:2rem;margin-bottom:0.6rem;">&#129309;</div>
+<div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#818CF8;margin-bottom:0.4rem;">CRM Agent <span class="new-pill">New</span></div>
+<h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.6rem;">Every lead answered fast.</h3>
+<ul style="list-style:none;display:flex;flex-direction:column;gap:0.4rem;font-size:0.86rem;color:var(--grey-light);line-height:1.5;">
+<li>&rarr; Drafts a friendly first reply to each new lead</li>
+<li>&rarr; Rates leads Hot, Maybe or Not for us, and says why</li>
+<li>&rarr; Follows up when a lead or a deal goes quiet</li>
+<li>&rarr; Asks happy customers for a review</li>
+<li>&rarr; Shows which lead sources bring booked jobs</li>
 </ul>
 </div>
 
@@ -1157,6 +1215,12 @@ Set each step on its own, and change it any time from your PC or your phone.
       ['Your route', []],
       ['On the road', [['Re-plan day', 'Handles cancellations, running late and new urgent jobs.', 'auto']]],
       ['Done', []] ] },
+    crm: { name: 'CRM', cols: [
+      ['New lead', [['Speed to lead', 'Drafts a friendly first reply to a new lead. No prices, no links.', 'suggest'], ['Lead sources', 'A weekly look at which sources bring booked jobs.', 'suggest']]],
+      ['Qualified', [['Qualify', 'Rates each new lead Hot, Maybe or Not for us, with the reason.', 'suggest']]],
+      ['Deal', [['Follow up', 'Checks in when a lead or a deal goes quiet.', 'suggest']]],
+      ['Job done', [['Reviews', 'Asks happy customers for a review.', 'suggest']]],
+      ['Reviewed', []] ] },
     hr: { name: 'HR (Business)', cols: [
       ['Candidate', [['Recruit', 'Acknowledges applicants and keeps candidates moving. Never ranks or rejects anyone.', 'auto']]],
       ['Onboarding', [['Onboard', 'Watches each new hire\'s checklist and drafts the nudge.', 'auto']]],
@@ -1220,13 +1284,13 @@ Set each step on its own, and change it any time from your PC or your phone.
 <li><span style="color:var(--blue-bright);font-weight:700;">&rarr;</span> <strong style="color:var(--white);">Nothing slips through:</strong> anything the rules refuse lands in your approval list with the reason</li>
 <li><span style="color:var(--blue-bright);font-weight:700;">&rarr;</span> <strong style="color:var(--white);">Private by design:</strong> sensitive HR messages go only to a person, and each manager sees only their own team and queues</li>
 <li><span style="color:var(--blue-bright);font-weight:700;">&rarr;</span> <strong style="color:var(--white);">One set of settings:</strong> change a step on your PC or in the app &mdash; both stay in sync</li>
-<li><span style="color:var(--blue-bright);font-weight:700;">&rarr;</span> <strong style="color:var(--white);">Your AI, your key:</strong> agents run on your own Claude or Grok API key, and stop when your monthly budget is reached</li>
+<li><span style="color:var(--blue-bright);font-weight:700;">&rarr;</span> <strong style="color:var(--white);">Your AI, your key:</strong> agents run on your own Claude, Grok or Muse API key, and stop when your monthly budget is reached</li>
 </ul>
 </div>
 
 <p style="font-size:0.85rem;color:var(--grey);margin-top:1.2rem;line-height:1.6;">
-&#9432; AI agents need your own Claude (Anthropic) or Grok (xAI) API key &mdash; usage is billed by that AI company, not by AI-Prowler.
-The Service Desk app, the Contractor Jobs app and your customer support page need a Personal or Business subscription. The HR agent works with the HR Admin and HR Employee Portal apps in Business (server) mode.
+&#9432; AI agents need your own Claude, Grok or Muse API key &mdash; usage is billed by that AI company, not by AI-Prowler.
+On your phone, the apps and your customer support page need a Personal or Business subscription. The HR agent works with the HR Admin and HR Employee Portal apps in Business (server) mode.
 </p>
 </div>
 </section>
@@ -1251,7 +1315,8 @@ from any device.
 <div class="price-period">Always free &mdash; no trial, no expiry</div>
 <hr class="price-divider">
 <ul class="price-features">
-<li>Full Agentic RAG &mdash; 100+ MCP tools</li>
+<li>Full Agentic RAG &mdash; 400+ MCP tools</li>
+<li>&#128172; <strong>Lexi</strong>, your AI assistant, and the &#128208; <strong>Estimator</strong> on your PC</li>
 <li>Unlimited document indexing (65+ formats)</li>
 <li>Self-learning knowledge base</li>
 <li>Field service &amp; job tracker tools</li>
@@ -1280,10 +1345,13 @@ from any device.
 <li>Everything in Desktop, plus:</li>
 <li>Secure Cloudflare tunnel (your own domain)</li>
 <li>Access from Claude.ai, Muse, Grok, or Grok Bot on any device</li>
+<li>&#128172; <strong>Lexi App</strong> &mdash; your AI assistant, by voice or text &mdash; <a href="lexi-app.html" style="color:var(--blue-bright);">see it →</a></li>
+<li>&#128208; <strong>Estimator App</strong> &mdash; satellite measuring, plan takeoffs, quotes &amp; bids &mdash; <a href="estimator-app.html" style="color:var(--blue-bright);">see it →</a></li>
+<li>&#129309; <strong>CRM App</strong> &mdash; customers, leads, marketing &amp; public bids &mdash; <a href="crm-app.html" style="color:var(--blue-bright);">see it →</a></li>
 <li>&#128241; <strong>Remote Control PWA</strong> &mdash; search, upload &amp; download files from your phone &mdash; <a href="remote-pwa.html" style="color:var(--blue-bright);">see it →</a></li>
 <li>&#128295; <strong>Contractor Jobs App</strong> &mdash; schedule, clock-in/out, photos &amp; invoicing for field crew &mdash; <a href="jobs-pwa.html" style="color:var(--blue-bright);">see it →</a></li>
 <li>&#127915; <strong>Service Desk App</strong> &mdash; tickets, bookings &amp; a customer support page &mdash; <a href="service-desk.html" style="color:var(--blue-bright);">see it →</a></li>
-<li>&#129302; <strong>AI agents</strong> for your Service Desk, bookings &amp; contractor jobs (your own API key) &mdash; <a href="#agents" style="color:var(--blue-bright);">see them →</a></li>
+<li>&#129302; <strong>AI agents</strong> for your Service Desk, bookings, jobs &amp; leads (your own API key) &mdash; <a href="#agents" style="color:var(--blue-bright);">see them →</a></li>
 <li>One-click activation code setup</li>
 <li>Auto-configured &mdash; no Cloudflare account needed</li>
 <li>Token recovery via email</li>
@@ -1298,21 +1366,25 @@ Get Mobile Access &rarr;
 <div class="price-card">
 <div class="price-tier">Business</div>
 <div class="price-name">AI-Prowler Business</div>
-<div class="price-desc">Server mode for teams. Includes both Personal AI-Prowler and Server AI-Prowler.</div>
+<div class="price-desc"><strong style="color:var(--white);">Each seat comes with two:</strong> a personal AI-Prowler for that person&rsquo;s own PC, and your company&rsquo;s shared AI-Prowler Server.</div>
 <div class="price-amount">
 <span class="price-dollar">$</span>
-<span class="price-number">20</span>
+<span class="price-number">10</span>
 <span class="price-per">/month</span>
 </div>
 <div class="price-period">per seat &mdash; add or remove anytime</div>
+<p class="price-note" style="border-left-color:var(--green);"><strong style="color:var(--white);">No Claude Pro account needed for each crew member.</strong> They ask Lexi, and the whole team shares one company API key (Claude, Grok or Muse). You set the monthly budget. <a href="#business-example" style="color:var(--blue-bright);">See example costs for 1, 5, 25 and 50 people &rarr;</a></p>
 <hr class="price-divider">
 <ul class="price-features">
 <li>Everything in Personal, plus:</li>
-<li>Personal AI-Prowler for each team member</li>
-<li>Server AI-Prowler &mdash; shared team knowledge base</li>
+<li><strong>A personal AI-Prowler</strong> for each team member&rsquo;s own PC and phone</li>
+<li><strong>Your AI-Prowler Server</strong> &mdash; one shared company server for the whole team</li>
 <li>Role-based access: owner, manager, staff, field crew</li>
 <li>Per-user data scopes &amp; private collections</li>
 <li>Admin tab &mdash; add, remove, and manage seats</li>
+<li>&#128172; <strong>Lexi for the whole team</strong> &mdash; she knows each person&rsquo;s role and runs on one shared company API key &mdash; <a href="lexi-app.html" style="color:var(--blue-bright);">see it →</a></li>
+<li>&#128208; <strong>Estimator App</strong> &mdash; estimates, approvals &amp; bids; field crew see the work, never the costs &mdash; <a href="estimator-app.html" style="color:var(--blue-bright);">see it →</a></li>
+<li>&#129309; <strong>CRM App</strong> &mdash; for owners, managers and staff &mdash; <a href="crm-app.html" style="color:var(--blue-bright);">see it →</a></li>
 <li>&#128241; <strong>Remote Control App</strong> &mdash; on each team member&rsquo;s Personal AI-Prowler (personal files only, not the shared server) &mdash; <a href="remote-pwa.html" style="color:var(--blue-bright);">see it →</a></li>
 <li>&#128295; <strong>Contractor Jobs App</strong> &mdash; mobile contractor field service jobs for the whole crew, with role-based access &mdash; <a href="jobs-pwa.html" style="color:var(--blue-bright);">see it →</a></li>
 <li>&#127915; <strong>Service Desk App</strong> &mdash; your team&rsquo;s help desk, with each manager seeing their own queues &mdash; <a href="service-desk.html" style="color:var(--blue-bright);">see it →</a></li>
@@ -1322,12 +1394,42 @@ Get Mobile Access &rarr;
 <li>SMS &amp; WhatsApp messaging for field crew</li>
 <li>Send learnings reports to the whole team</li>
 </ul>
-<p class="price-note">&#9432; Requires AI-Prowler Desktop on each team member&rsquo;s PC, and AI-Prowler installed with <strong>Server Mode</strong> selected on your team server. <a href="https://github.com/dvavro/ai-prowler/releases/latest">Download free here</a>. Need a ready-to-run server? Pre-configured AI-Prowler Server hardware starts at <strong>$600</strong> &mdash; <a href="mailto:david.vavro1@gmail.com?subject=AI-Prowler Server HW">contact us</a> for details.</p>
+<p class="price-note">&#9432; Requires AI-Prowler Desktop on each team member&rsquo;s PC, and AI-Prowler installed with <strong>Server Mode</strong> selected on your team server. <a href="https://github.com/dvavro/ai-prowler/releases/latest">Download free here</a>. Need a ready-to-run server? Pre-configured AI-Prowler Server hardware starts at <strong>$700</strong> &mdash; <a href="mailto:david.vavro1@gmail.com?subject=AI-Prowler Server HW">contact us</a> for details.</p>
 <a href="https://buy.stripe.com/9B63co0gB1R7cbYftW4c800" class="btn-plan btn-plan-outline">
 Get AI-Prowler Server Mode &rarr;
 </a>
 </div>
 </div><!-- /pricing-grid -->
+<div class="bizbox" id="business-example">
+<h3>What will it cost, and who uses what?</h3>
+<p>In a team, the owner, managers and office staff often want their own Claude Pro account for longer work in the office. Most of the crew only need Lexi on their phone, which runs on the shared company API key.</p>
+<p style="margin-top:0.5rem;font-size:0.85rem;"><b style="color:#FBBF24;">&#9733;</b> uses it most days &nbsp; <b style="color:var(--green);">&#10003;</b> can open it &nbsp; <span style="color:var(--grey);">&mdash;</span> none or no access</p>
+<div class="apps-table-wrap" tabindex="0" role="region" aria-label="Cost and apps by role">
+<table class="apps-table biz r"><thead><tr><th scope="col">&nbsp;</th><th scope="col">Solo<br><span>Personal</span></th><th scope="col">Owner<br><span>Business</span></th><th scope="col">Manager<br><span>field lead</span></th><th scope="col">Office staff<br><span>Business</span></th><th scope="col">Crew<br><span>workers</span></th></tr></thead><tbody>
+<tr class="grp"><th colspan="6" scope="colgroup">What one person costs each month</th></tr>
+<tr><th scope="row">AI-Prowler<span class="apps-note">per person or seat</span></th><td>$10</td><td>$10</td><td>$10</td><td>$10</td><td>$10</td></tr>
+<tr><th scope="row">Claude Pro account</th><td>$20</td><td>$20</td><td>$20</td><td>$20</td><td><span class="n">not needed</span><span class="apps-note">uses Lexi</span></td></tr>
+<tr><th scope="row">API key<span class="apps-note">for Lexi and the AI agents; a team shares one; estimated average</span></th><td>$5</td><td>$5</td><td>$5</td><td>$5</td><td>$5</td></tr>
+<tr class="sum"><th scope="row">Per person, about</th><td>$35</td><td>$35</td><td>$35</td><td>$35</td><td>$15</td></tr>
+<tr class="grp"><th colspan="6" scope="colgroup">What a company pays each month</th></tr>
+<tr><th scope="row">5 people<span class="big">$115</span><span class="apps-note">a month, about $23.00 each</span></th><td><span class="n">&mdash;</span></td><td>1<span class="apps-note">$35</span></td><td>1<span class="apps-note">$35</span></td><td><span class="n">&mdash;</span></td><td>3<span class="apps-note">$45</span></td></tr>
+<tr><th scope="row">25 people<span class="big">$515</span><span class="apps-note">a month, about $20.60 each</span></th><td><span class="n">&mdash;</span></td><td>1<span class="apps-note">$35</span></td><td>3<span class="apps-note">$105</span></td><td>3<span class="apps-note">$105</span></td><td>18<span class="apps-note">$270</span></td></tr>
+<tr><th scope="row">50 people<span class="big">$990</span><span class="apps-note">a month, about $19.80 each</span></th><td><span class="n">&mdash;</span></td><td>1<span class="apps-note">$35</span></td><td>6<span class="apps-note">$210</span></td><td>5<span class="apps-note">$175</span></td><td>38<span class="apps-note">$570</span></td></tr>
+<tr class="grp"><th colspan="6" scope="colgroup">Which apps they use</th></tr>
+<tr><th scope="row"><a href="lexi-app.html">Lexi</a></th><td><b class="s">&#9733;</b><span class="apps-note">everything</span></td><td><b class="s">&#9733;</b><span class="apps-note">everything</span></td><td><b class="s">&#9733;</b><span class="apps-note">by role</span></td><td><b class="s">&#9733;</b><span class="apps-note">by role</span></td><td><b class="s">&#9733;</b><span class="apps-note">main way to work</span></td></tr>
+<tr><th scope="row"><a href="jobs-pwa.html">Contractor Jobs</a></th><td><b class="s">&#9733;</b><span class="apps-note">all jobs</span></td><td><b class="s">&#9733;</b><span class="apps-note">all jobs</span></td><td><b class="s">&#9733;</b><span class="apps-note">all jobs</span></td><td><b class="s">&#9733;</b><span class="apps-note">all jobs</span></td><td><b class="s">&#9733;</b><span class="apps-note">own jobs, clock, photos</span></td></tr>
+<tr><th scope="row"><a href="service-desk.html">Service Desk</a></th><td><b class="s">&#9733;</b><span class="apps-note">every ticket</span></td><td><b class="y">&#10003;</b><span class="apps-note">every ticket</span></td><td><b class="s">&#9733;</b><span class="apps-note">their queues</span></td><td><b class="s">&#9733;</b><span class="apps-note">own and open ones</span></td><td><b class="s">&#9733;</b><span class="apps-note">own tickets</span></td></tr>
+<tr><th scope="row"><a href="estimator-app.html">Estimator</a></th><td><b class="s">&#9733;</b><span class="apps-note">full</span></td><td><b class="s">&#9733;</b><span class="apps-note">full</span></td><td><b class="s">&#9733;</b><span class="apps-note">full</span></td><td><b class="s">&#9733;</b><span class="apps-note">full</span></td><td><b class="y">&#10003;</b><span class="apps-note">look only, no costs</span></td></tr>
+<tr><th scope="row"><a href="crm-app.html">CRM</a></th><td><b class="s">&#9733;</b><span class="apps-note">full</span></td><td><b class="s">&#9733;</b><span class="apps-note">full</span></td><td><b class="y">&#10003;</b><span class="apps-note">full</span></td><td><b class="s">&#9733;</b><span class="apps-note">daily work</span></td><td><span class="n">&mdash;</span></td></tr>
+<tr><th scope="row"><a href="hr-portal-pwa.html">HR Employee Portal</a></th><td><span class="n">&mdash;</span></td><td><b class="y">&#10003;</b><span class="apps-note">own HR</span></td><td><b class="y">&#10003;</b><span class="apps-note">own HR</span></td><td><b class="y">&#10003;</b><span class="apps-note">own HR</span></td><td><b class="s">&#9733;</b><span class="apps-note">time clock, PTO, pay</span></td></tr>
+<tr><th scope="row"><a href="hr-admin-pwa.html">HR Admin</a></th><td><span class="n">&mdash;</span></td><td><b class="y">&#10003;</b><span class="apps-note">full</span></td><td><b class="s">&#9733;</b><span class="apps-note">runs HR</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td></tr>
+<tr><th scope="row"><a href="remote-pwa.html">Remote Control</a><span class="apps-note">files on their own PC</span></th><td><b class="s">&#9733;</b><span class="apps-note">own PC</span></td><td><b class="y">&#10003;</b><span class="apps-note">own PC</span></td><td><b class="y">&#10003;</b><span class="apps-note">own PC</span></td><td><b class="y">&#10003;</b><span class="apps-note">own PC</span></td><td><b class="y">&#10003;</b><span class="apps-note">own PC</span></td></tr>
+<tr class="sum"><th scope="row">Apps they can open</th><td>6 of 8</td><td>8 of 8</td><td>8 of 8</td><td>7 of 8</td><td>6 of 8</td></tr>
+</tbody></table>
+</div>
+<p class="apps-caption"><strong style="color:var(--white);">Solo is about $35 a month:</strong> AI-Prowler Personal, a Claude Pro account for daily work, and an API key, which Lexi needs to answer questions and the AI agents need to run. Solo is one person and doesn&rsquo;t include the HR apps or the company server.<br><strong style="color:var(--white);">Each crew member adds about $15 a month,</strong> instead of $30 with a Claude Pro account of their own.</p>
+<p class="apps-caption">The companies and stars are examples; you choose who gets a Claude Pro account. Claude Pro is $20 a month when billed monthly (December 2026) and is paid to Anthropic; Muse and Grok plans have their own prices. Your real API cost depends on how much you ask, which AI agents you turn on and which AI you use, and it&rsquo;s billed by that AI company. You can set a monthly budget and a limit per person. The server PC isn&rsquo;t included: use a Windows 11 PC you own, or a ready-to-run one from $700. The CRM and Service Desk start switched off: turn them on when you want them.</p>
+</div>
 </div>
 </section>
 
@@ -1335,17 +1437,74 @@ Get AI-Prowler Server Mode &rarr;
 <section id="mobile-apps" style="padding:80px 5%;">
 <div style="max-width:1000px;margin:0 auto;">
 <p class="section-label">Mobile Apps</p>
-<h2 class="section-title">Five mobile apps. No app store required.</h2>
+<h2 class="section-title">Eight mobile apps. No app store required.</h2>
 <p class="section-sub" style="margin-bottom:3rem;">
-The Personal Mobile subscription includes the Remote Control, Contractor Jobs and Service Desk apps.
-The Business Server subscription runs the Contractor Jobs and Service Desk apps for your whole team and adds two HR apps &mdash;
+The Personal Mobile subscription includes six: Lexi, the Estimator, the CRM, Contractor Jobs, Service Desk and Remote Control.
+The Business Server subscription runs them for your whole team and adds two HR apps &mdash;
 HR Admin for owners and managers, and the HR Employee Portal for your team. For security, the Remote Control app
 (remote access to files) works in personal mode only, never on the shared server &mdash; each Business seat gets it on
-their own Personal AI-Prowler. All five are Progressive Web Apps (PWAs).
+their own Personal AI-Prowler. All eight are Progressive Web Apps (PWAs).
 Open them in any phone or tablet browser and add them to your home screen like a native app &mdash;
 no App Store, no Google Play, no install.
 </p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1.5rem;">
+
+<!-- Lexi card -->
+<div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:16px;padding:2rem;transition:border-color 0.2s,box-shadow 0.2s;" onmouseover="this.style.borderColor='#F472B6';this.style.boxShadow='0 0 30px rgba(244,114,182,0.15)'" onmouseout="this.style.borderColor='var(--navy-border)';this.style.boxShadow='none'">
+<div style="font-size:2.2rem;margin-bottom:1rem;">💬🎤</div>
+<div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#F472B6;margin-bottom:0.5rem;">Lexi App <span class="new-pill">New</span></div>
+<h3 style="font-size:1.3rem;font-weight:800;margin-bottom:0.7rem;line-height:1.2;">Your AI assistant.<br>In every app.</h3>
+<p style="font-size:0.9rem;color:var(--grey-light);line-height:1.7;margin-bottom:1.2rem;">
+Talk or type, wherever you are in AI-Prowler. Lexi answers questions about your business, takes you to the right page, and does the work with you.
+</p>
+<ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.4rem;">
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F472B6;font-weight:700;flex-shrink:0;">→</span> Do it for me, Show me, or Just explain &mdash; more than 100 tasks</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F472B6;font-weight:700;flex-shrink:0;">→</span> &ldquo;What do I do next?&rdquo; on every page, with no AI credits</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F472B6;font-weight:700;flex-shrink:0;">→</span> Shows you exactly what she&rsquo;ll do, and waits for your Approve</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F472B6;font-weight:700;flex-shrink:0;">→</span> &ldquo;Hey Siri, Ask Lexi&rdquo; on your iPhone</li>
+</ul>
+<a href="lexi-app.html" style="display:inline-flex;align-items:center;gap:0.5rem;background:#F472B6;color:#0D1117;padding:0.65rem 1.4rem;border-radius:8px;font-weight:700;font-size:0.95rem;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='#F9A8D4'" onmouseout="this.style.background='#F472B6'">
+Meet Lexi →
+</a>
+</div>
+
+<!-- Estimator card -->
+<div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:16px;padding:2rem;transition:border-color 0.2s,box-shadow 0.2s;" onmouseover="this.style.borderColor='#F97316';this.style.boxShadow='0 0 30px rgba(249,115,22,0.15)'" onmouseout="this.style.borderColor='var(--navy-border)';this.style.boxShadow='none'">
+<div style="font-size:2.2rem;margin-bottom:1rem;">📐🛰</div>
+<div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#F97316;margin-bottom:0.5rem;">Estimator App <span class="new-pill">New</span></div>
+<h3 style="font-size:1.3rem;font-weight:800;margin-bottom:0.7rem;line-height:1.2;">Measure it. Price it.<br>Win it.</h3>
+<p style="font-size:0.9rem;color:var(--grey-light);line-height:1.7;margin-bottom:1.2rem;">
+Estimates for service jobs and construction. Measure from a satellite map or from your plans, price from your own price book, and send a quote your customer understands.
+</p>
+<ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.4rem;">
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F97316;font-weight:700;flex-shrink:0;">→</span> Highlight driveways and sidewalks on a satellite map</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F97316;font-weight:700;flex-shrink:0;">→</span> Takeoffs from PDF, DXF and DWG plans &mdash; 21 trades and 10 services</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F97316;font-weight:700;flex-shrink:0;">→</span> Quotes with pictures of the job; won quotes become jobs</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#F97316;font-weight:700;flex-shrink:0;">→</span> Bid packages, plus license, permit and sales tax look-ups to check</li>
+</ul>
+<a href="estimator-app.html" style="display:inline-flex;align-items:center;gap:0.5rem;background:#F97316;color:#0D1117;padding:0.65rem 1.4rem;border-radius:8px;font-weight:700;font-size:0.95rem;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='#FDBA74'" onmouseout="this.style.background='#F97316'">
+See Estimator App →
+</a>
+</div>
+
+<!-- CRM card -->
+<div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:16px;padding:2rem;transition:border-color 0.2s,box-shadow 0.2s;" onmouseover="this.style.borderColor='#818CF8';this.style.boxShadow='0 0 30px rgba(129,140,248,0.15)'" onmouseout="this.style.borderColor='var(--navy-border)';this.style.boxShadow='none'">
+<div style="font-size:2.2rem;margin-bottom:1rem;">🤝🎯</div>
+<div style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#818CF8;margin-bottom:0.5rem;">CRM App <span class="new-pill">New</span></div>
+<h3 style="font-size:1.3rem;font-weight:800;margin-bottom:0.7rem;line-height:1.2;">Find the work.<br>Keep the customer.</h3>
+<p style="font-size:0.9rem;color:var(--grey-light);line-height:1.7;margin-bottom:1.2rem;">
+Customers, leads, deals and follow-ups in one place, with a list of what needs you today. It shares your customer list with the Contractor Jobs app.
+</p>
+<ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.4rem;">
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#818CF8;font-weight:700;flex-shrink:0;">→</span> One timeline per customer: texts, emails, jobs, quotes and invoices</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#818CF8;font-weight:700;flex-shrink:0;">→</span> Bid Scout finds public bids for your trades and area</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#818CF8;font-weight:700;flex-shrink:0;">→</span> Your own Request-a-bid page and lead source tracking</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#818CF8;font-weight:700;flex-shrink:0;">→</span> Review requests, reminders and marketing plans</li>
+</ul>
+<a href="crm-app.html" style="display:inline-flex;align-items:center;gap:0.5rem;background:#818CF8;color:#0D1117;padding:0.65rem 1.4rem;border-radius:8px;font-weight:700;font-size:0.95rem;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='#A5B4FC'" onmouseout="this.style.background='#818CF8'">
+See CRM App →
+</a>
+</div>
 
 <!-- Remote Control PWA card -->
 <div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:16px;padding:2rem;transition:border-color 0.2s,box-shadow 0.2s;" onmouseover="this.style.borderColor='#4DA6FF';this.style.boxShadow='0 0 30px rgba(77,166,255,0.15)'" onmouseout="this.style.borderColor='var(--navy-border)';this.style.boxShadow='none'">
@@ -1380,7 +1539,7 @@ Works in personal mode and scales to full role-based access in Business server m
 </p>
 <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.4rem;">
 <li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--green);font-weight:700;flex-shrink:0;">→</span> Today's schedule sorted by time &mdash; address, job type, and quote amount up front</li>
-<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--green);font-weight:700;flex-shrink:0;">→</span> Clock in/out with one tap &mdash; time logged automatically to the spreadsheet</li>
+<li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--green);font-weight:700;flex-shrink:0;">→</span> Clock in/out with one tap &mdash; time logged automatically to the job</li>
 <li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--green);font-weight:700;flex-shrink:0;">→</span> Before/after job photos uploaded &amp; indexed into your knowledge base</li>
 <li style="font-size:0.88rem;color:var(--grey-light);display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--green);font-weight:700;flex-shrink:0;">→</span> Create invoice, set tax, then email or text it to the customer in one tap</li>
 </ul>
@@ -1460,7 +1619,7 @@ See Service Desk App →
 <strong style="color:var(--white);">Installing to your home screen:</strong>
 On iPhone, open in Safari → tap Share ↑ → Add to Home Screen.
 On Android, open in Chrome → tap ⋮ → Add to Home Screen.
-Every app appears as an icon on your home screen and open full-screen like a native app.
+Every app appears as an icon on your home screen and opens full-screen like a native app.
 </p>
 </div>
 
@@ -1483,11 +1642,11 @@ Every app appears as an icon on your home screen and open full-screen like a nat
 </div>
 <div class="req-item">
 <div class="req-label">Storage</div>
-<div class="req-value">2 GB + your documents</div>
+<div class="req-value">2 GB + your documents<span class="apps-note">Lexi&rsquo;s own voice and Live Lexi are optional downloads: about 6 to 9 GB each</span></div>
 </div>
 <div class="req-item">
 <div class="req-label">GPU</div>
-<div class="req-value">Not required</div>
+<div class="req-value">Not required<span class="apps-note">Lexi&rsquo;s own voice is best with an NVIDIA card (6 GB); Live Lexi needs 12 GB</span></div>
 </div>
 <div class="req-item">
 <div class="req-label">AI Account</div>
@@ -1527,8 +1686,11 @@ Every app appears as an icon on your home screen and open full-screen like a nat
 <div class="faq-a">The mobile apps need a mobile subscription, because they reach your PC through the secure tunnel. Here&rsquo;s what each plan includes:
 <div class="apps-table-wrap">
 <table class="apps-table">
-<thead><tr><th scope="col">Mobile app</th><th scope="col">Desktop<br><span>Free</span></th><th scope="col">Personal Mobile<br><span>$10/month</span></th><th scope="col">Business Server<br><span>$20/seat/month</span></th></tr></thead>
+<thead><tr><th scope="col">Mobile app</th><th scope="col">Desktop<br><span>Free</span></th><th scope="col">Personal Mobile<br><span>$10/month</span></th><th scope="col">Business Server<br><span>$10/seat/month</span></th></tr></thead>
 <tbody>
+<tr><th scope="row"><a href="lexi-app.html">Lexi App</a></th><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+<tr><th scope="row"><a href="estimator-app.html">Estimator App</a></th><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+<tr><th scope="row"><a href="crm-app.html">CRM App</a></th><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;<span class="apps-note">owners, managers and staff</span></td></tr>
 <tr><th scope="row"><a href="remote-pwa.html">Remote Control App</a></th><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;<span class="apps-note">on each seat&rsquo;s Personal install</span></td></tr>
 <tr><th scope="row"><a href="jobs-pwa.html">Contractor Jobs App</a></th><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
 <tr><th scope="row"><a href="service-desk.html">Service Desk App</a></th><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
@@ -1537,15 +1699,31 @@ Every app appears as an icon on your home screen and open full-screen like a nat
 </tbody>
 </table>
 </div>
-<p class="apps-caption">For security, the Remote Control app (remote file access) runs in personal mode only &mdash; never on the shared Business server. Business seats include a Personal AI-Prowler, so each team member still gets Remote Control for their own files. The HR apps run on your AI-Prowler server and are switched on in the server&rsquo;s Settings &rarr; MCP Tool Configuration.</p></div>
+<p class="apps-caption">Lexi and the Estimator also work on your PC with the free Desktop version. For security, the Remote Control app (remote file access) runs in personal mode only &mdash; never on the shared Business server. Business seats include a Personal AI-Prowler, so each team member still gets Remote Control for their own files. The HR apps run on your AI-Prowler server and are switched on in the server&rsquo;s Settings &rarr; MCP Tool Configuration.</p></div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Who is Lexi, and what does she cost?</div>
+<div class="faq-a">Lexi is AI-Prowler&rsquo;s built-in assistant. She isn&rsquo;t a real person: her picture, clips and voice are made with AI. She comes with AI-Prowler, and showing you around costs nothing. For questions in your own words she uses your own Claude, Grok or Muse API key, so that AI company bills you for what you use, and you can set a monthly budget. Lexi works in English only for now. <a href="lexi-app.html">Meet Lexi</a>.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Does each crew member need their own Claude Pro account?</div>
+<div class="faq-a">No. With a Business subscription, crew members use Lexi and the apps with just their AI-Prowler name and password. Lexi answers through one company API key (Claude, Grok or Muse) that the owner saves on the server, so nobody needs a personal AI account. That AI company bills your business for what the team uses, and you can set a monthly budget and a limit per person. Anyone who prefers to chat in Claude, Muse or Grok directly can still use their own account.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can I trust the Estimator&rsquo;s measurements?</div>
+<div class="faq-a">You check them before anything goes out. The AI proposes measurements and counts, and you confirm or change them. AI can make mistakes, so check quantities, tax rates, and license and permit rules before you rely on them.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">I already have AI-Prowler. How do I get the new apps?</div>
+<div class="faq-a">Click Download Update when AI-Prowler tells you version 10 is ready, then restart it. Lexi and the Estimator are there right away. For the CRM, click <strong>Change my choices</strong> on the Home tab and tick it. AI-Prowler gives you a link and a QR code to put each app on your phone.</div>
 </div>
 <div class="faq-item">
 <div class="faq-q">Does Business include server hardware or installation support?</div>
-<div class="faq-a">The software subscription is separate from hardware. AI-Prowler Business covers the software licences &mdash; you can install it on any Windows PC or server you already own. If you want a turnkey solution, pre-configured AI-Prowler Server hardware is available starting at <strong>$600</strong>, with AI-Prowler Server pre-installed and support subscriptions available. Contact <a href="mailto:david.vavro1@gmail.com?subject=AI-Prowler Server HW/Install Support">david.vavro1@gmail.com</a> for details, hardware sizing advice, or paid installation support.</div>
+<div class="faq-a">The software subscription is separate from hardware. AI-Prowler Business covers the software licences &mdash; you can install it on any Windows PC or server you already own. If you want a turnkey solution, pre-configured AI-Prowler Server hardware is available starting at <strong>$700</strong>, with AI-Prowler Server pre-installed and support subscriptions available. Contact <a href="mailto:david.vavro1@gmail.com?subject=AI-Prowler Server HW/Install Support">david.vavro1@gmail.com</a> for details, hardware sizing advice, or paid installation support.</div>
 </div>
 <div class="faq-item">
 <div class="faq-q">What do the AI agents cost, and are they safe to turn on?</div>
-<div class="faq-a">The agents run on your own Claude (Anthropic) or Grok (xAI) API key, so the AI company bills you for what they use &mdash; AI-Prowler doesn&rsquo;t mark it up. You set a monthly budget and the agents stop when it&rsquo;s reached. Every agent starts in Practice mode, where it only shows what it would do; you rate its work and switch each step to Suggest or Auto when you&rsquo;re ready. Without an API key the agents simply don&rsquo;t run, and the apps work as normal.</div>
+<div class="faq-a">The agents run on your own Claude, Grok or Muse API key, so the AI company bills you for what they use &mdash; AI-Prowler doesn&rsquo;t mark it up. You set a monthly budget and the agents stop when it&rsquo;s reached. Every agent starts in Practice mode, where it only shows what it would do; you rate its work and switch each step to Suggest or Auto when you&rsquo;re ready. Without an API key the agents simply don&rsquo;t run, and the apps work as normal.</div>
 </div>
 <div class="faq-item">
 <div class="faq-q">Can I cancel my subscription?</div>
@@ -1563,6 +1741,9 @@ Every app appears as an icon on your home screen and open full-screen like a nat
 <span class="footer-brand">AI-Prowler</span>
 <ul class="footer-links">
 <li><a href="#how">How It Works</a></li>
+<li><a href="lexi-app.html">Lexi</a></li>
+<li><a href="estimator-app.html">Estimator</a></li>
+<li><a href="crm-app.html">CRM</a></li>
 <li><a href="#pricing">Pricing</a></li>
 <li><a href="#faq">FAQ</a></li>
 <li><a href="mailto:david.vavro1@gmail.com">Contact</a></li>
