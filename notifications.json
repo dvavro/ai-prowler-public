@@ -12,6 +12,18 @@
       "show_after": "2026-11-05",
       "show_until": "2026-12-06",
       "show_once": true
+    },
+    {
+      "id": "Latest Version 10.0.0",
+      "type": "release",
+      "priority": "high",
+      "title": "v10.0.0",
+      "body": "Release v10.0.0  added CRM app, Estimate App, Lexi App",
+      "link_text": "AI-Prowler v10.0.0",
+      "link_url": "https://github.com/dvavro/AI-Prowler/releases/tag/v10.0.0",
+      "show_after": "2026-12-29",
+      "show_until": "2027-01-29",
+      "show_once": true
     }
   ],
   "latest_version": "10.0.0",
